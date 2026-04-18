@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOEIC ETS 2026 Vocab</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c1:#867070;
+  --c2:#D5B4B4;
+  --c3:#E4D0D0;
+  --c4:#F5EBEB;
+  --bg:#F5EBEB;
+  --surface:#fff;
+  --surface2:#FDF8F8;
+  --border:#E4D0D0;
+  --border2:#D5B4B4;
+  --accent:#867070;
+  --accent-dark:#5a4a4a;
+  --text:#3a2a2a;
+  --text2:#867070;
+  --muted:#b09090;
+  --green:#2d7a5f;
+  --green-bg:#d4eddf;
+  --green-border:#86c9ac;
+  --red:#933030;
+  --red-bg:#fdf0f0;
+  --red-soft:#f9e0e0;
+  --red-border:#e8a0a0;
+  --amber:#7a5a10;
+  --amber-bg:#fef7e0;
+  --amber-border:#f0d060;
+  --card-w:600px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
+
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;border-bottom:1px solid var(--border2);background:var(--c1);flex-shrink:0;}
+.logo{font-size:16px;font-weight:600;color:#F5EBEB;font-family:'Lora',serif;letter-spacing:-.2px;}
+.logo span{color:var(--c3);}
+.header-right{display:flex;gap:8px;align-items:center;}
+
+.app{display:flex;flex:1;overflow:hidden;}
+.sidebar{width:226px;flex-shrink:0;background:var(--c2);border-right:1px solid var(--border2);overflow-y:auto;padding:16px 0;}
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:32px 16px;}
+
+.sidebar-section{padding:6px 14px;font-size:10px;font-weight:600;color:rgba(58,42,42,.5);letter-spacing:1.5px;text-transform:uppercase;margin-top:6px;}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:8px 16px;font-size:13px;cursor:pointer;transition:background .15s,color .15s;color:rgba(58,42,42,.65);border-left:3px solid transparent;}
+.sidebar-item:hover{background:rgba(134,112,112,.18);color:var(--text);}
+.sidebar-item.active{background:rgba(134,112,112,.28);color:var(--text);border-left-color:var(--c1);}
+.sidebar-badge{margin-left:auto;font-size:10px;background:rgba(134,112,112,.2);color:rgba(58,42,42,.6);padding:1px 7px;border-radius:99px;}
+.sidebar-item.active .sidebar-badge{background:rgba(134,112,112,.35);color:var(--text);}
+.sidebar-badge.removed{background:rgba(147,48,48,.15);color:#933030;}
+
+/* STATS */
+.stats-row{display:flex;gap:8px;width:100%;max-width:var(--card-w);margin-bottom:22px;}
+.stat-box{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 8px 8px;text-align:center;transition:all .15s;}
+.stat-box.clickable{cursor:pointer;}
+.stat-box.clickable:hover{border-color:var(--border2);transform:translateY(-1px);box-shadow:0 2px 8px rgba(134,112,112,.12);}
+.stat-n{font-size:21px;font-weight:600;font-family:'DM Mono',monospace;color:var(--text);}
+.stat-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-top:2px;}
+.stat-box.g{border-top:3px solid var(--green-border);}
+.stat-box.g .stat-n{color:var(--green);}
+.stat-box.y{border-top:3px solid var(--amber-border);}
+.stat-box.y .stat-n{color:var(--amber);}
+.stat-box.r{border-top:3px solid var(--red-border);}
+.stat-box.r .stat-n{color:var(--red);}
+
+/* PROGRESS */
+.prog-wrap{width:100%;max-width:var(--card-w);margin-bottom:20px;}
+.prog-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:5px;}
+.prog-bar{height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--c1);border-radius:3px;transition:width .4s ease;}
+
+/* MODE TABS */
+.mode-tabs{display:flex;gap:4px;margin-bottom:20px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:4px;width:100%;max-width:var(--card-w);}
+.mode-tab{flex:1;padding:7px;text-align:center;font-size:12px;font-weight:500;border-radius:7px;cursor:pointer;color:var(--muted);transition:all .15s;border:none;background:none;}
+.mode-tab:hover{color:var(--text);}
+.mode-tab.active{background:var(--c1);color:#F5EBEB;}
+
+/* DIR */
+.dir-row{display:flex;gap:6px;margin-bottom:20px;width:100%;max-width:var(--card-w);}
+.dir-btn{flex:1;padding:7px;text-align:center;font-size:12px;font-weight:500;border-radius:8px;cursor:pointer;color:var(--muted);border:1px solid var(--border);background:var(--surface);transition:all .15s;font-family:'DM Sans',sans-serif;}
+.dir-btn.active{background:var(--c1);color:#F5EBEB;border-color:var(--c1);}
+
+/* FLASHCARD */
+.flip-scene{width:100%;max-width:var(--card-w);perspective:1200px;margin-bottom:16px;cursor:pointer;}
+.flip-card{width:100%;position:relative;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.4,0,.2,1);min-height:240px;}
+.flip-card.flipped{transform:rotateY(180deg);}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;background:var(--surface);border:1px solid var(--border);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 40px 28px;min-height:240px;gap:6px;}
+.flip-face.back{transform:rotateY(180deg);background:var(--c1);}
+.flip-face.back .flip-label{color:rgba(245,235,235,.5);}
+.flip-face.back .flip-word{color:#F5EBEB;}
+.flip-face.back .flip-ipa{color:var(--c3);}
+.flip-face.back .flip-meaning{color:var(--c3);}
+.flip-face.back .flip-hint{color:rgba(245,235,235,.3);}
+.flip-face.back .flip-src{color:rgba(245,235,235,.25);}
+.flip-face.back .flip-dir-badge{color:rgba(245,235,235,.4);background:rgba(255,255,255,.07);border-color:rgba(245,235,235,.12);}
+.flip-face.back .flip-del-btn{background:rgba(245,235,235,.1);border-color:rgba(245,235,235,.2);color:rgba(245,235,235,.6);}
+.flip-face.back .flip-del-btn:hover{background:rgba(245,235,235,.2);}
+.flip-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;}
+.flip-word{font-size:30px;font-weight:600;text-align:center;letter-spacing:-.5px;line-height:1.2;color:var(--text);font-family:'Lora',serif;}
+.flip-ipa{font-size:14px;color:var(--c1);font-family:'DM Mono',monospace;letter-spacing:.5px;display:flex;align-items:center;gap:8px;}
+.flip-ipa-text{cursor:default;}
+.speak-btn{background:none;border:1px solid var(--border);border-radius:99px;padding:2px 10px;font-size:11px;color:var(--c1);cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:4px;}
+.speak-btn:hover{background:var(--c3);border-color:var(--c2);}
+.flip-face.back .speak-btn{border-color:rgba(245,235,235,.25);color:var(--c3);}
+.flip-face.back .speak-btn:hover{background:rgba(245,235,235,.15);}
+.flip-meaning{font-size:21px;font-weight:400;text-align:center;color:var(--accent);line-height:1.35;}
+.flip-src{font-size:10px;color:var(--muted);margin-top:2px;font-family:'DM Mono',monospace;}
+.flip-hint{font-size:11px;color:var(--muted);}
+.flip-dir-badge{position:absolute;top:13px;right:13px;font-size:10px;color:var(--muted);background:var(--bg);border:1px solid var(--border);padding:2px 8px;border-radius:99px;}
+.flip-del-btn{position:absolute;top:13px;left:13px;font-size:10px;color:var(--red);background:var(--red-bg);border:1px solid rgba(147,48,48,.18);padding:2px 8px;border-radius:99px;cursor:pointer;transition:all .15s;line-height:1;}
+.flip-del-btn:hover{background:var(--red-soft);}
+
+/* CARD ACTIONS */
+.card-actions{display:flex;gap:8px;width:100%;max-width:var(--card-w);margin-bottom:10px;}
+.ca-btn{flex:1;padding:11px 6px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif;color:var(--text);display:flex;align-items:center;justify-content:center;gap:5px;}
+.ca-btn:hover{border-color:var(--border2);}
+.ca-btn.know{border-color:var(--green-border);color:var(--green);}
+.ca-btn.know:hover{background:var(--green-bg);}
+.ca-btn.maybe{border-color:var(--amber-border);color:var(--amber);background:var(--amber-bg);}
+.ca-btn.maybe:hover{background:#fef0a0;}
+.ca-btn.dont{border-color:var(--red-border);color:var(--red);background:var(--red-bg);}
+.ca-btn.dont:hover{background:var(--red-soft);}
+
+/* NAV ROW */
+.nav-row{display:flex;gap:8px;align-items:center;width:100%;max-width:var(--card-w);}
+.nav-btn{padding:9px 18px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:13px;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif;}
+.nav-btn:hover:not(:disabled){color:var(--text);border-color:var(--border2);background:var(--surface2);}
+.nav-btn:disabled{opacity:.3;cursor:not-allowed;}
+.nav-ctr{flex:1;text-align:center;font-size:12px;color:var(--muted);font-family:'DM Mono',monospace;}
+
+/* QUIZ (fill + mc shared wrapper) */
+.quiz-wrap{width:100%;max-width:var(--card-w);margin-bottom:16px;}
+.quiz-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px 36px 28px;position:relative;}
+.quiz-q{font-size:26px;font-weight:600;text-align:center;margin-bottom:4px;color:var(--text);font-family:'Lora',serif;}
+.quiz-ipa{font-size:13px;color:var(--c1);font-family:'DM Mono',monospace;text-align:center;margin-bottom:4px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.quiz-sub{font-size:11px;color:var(--muted);text-align:center;margin-bottom:22px;text-transform:uppercase;letter-spacing:1px;}
+.quiz-input{width:100%;padding:12px 16px;font-size:16px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;transition:border .15s;}
+.quiz-input:focus{border-color:var(--c1);}
+.quiz-input.correct-i{border-color:var(--green);background:var(--green-bg);}
+.quiz-input.wrong-i{border-color:var(--red-border);background:var(--red-bg);}
+.quiz-result{margin-top:10px;font-size:14px;padding:9px 14px;border-radius:8px;display:none;}
+.quiz-result.correct{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border);}
+.quiz-result.wrong{background:var(--red-soft);color:var(--red);border:1px solid var(--red-border);}
+.quiz-result.show{display:block;}
+.quiz-src{text-align:center;font-size:10px;color:var(--muted);margin-top:12px;font-family:'DM Mono',monospace;}
+.btn-check{width:100%;margin-top:12px;padding:12px;background:var(--c1);color:#F5EBEB;border:none;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity .15s;}
+.btn-check:hover{opacity:.85;}
+
+/* MC */
+.mc-opts{display:flex;flex-direction:column;gap:9px;margin-bottom:4px;}
+.mc-opt{padding:12px 16px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:14px;cursor:pointer;text-align:left;font-family:'DM Sans',sans-serif;transition:all .15s;display:flex;align-items:center;gap:12px;}
+.mc-opt:hover:not(:disabled){border-color:var(--c1);background:rgba(134,112,112,.07);}
+.opt-letter{width:26px;height:26px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;font-family:'DM Mono',monospace;color:var(--c1);}
+.mc-opt.correct{border-color:var(--green-border);background:var(--green-bg);color:var(--green);pointer-events:none;}
+.mc-opt.correct .opt-letter{background:var(--green);color:#fff;}
+.mc-opt.wrong{border-color:var(--red-border);background:var(--red-soft);color:var(--red);pointer-events:none;}
+.mc-opt.wrong .opt-letter{background:var(--red-border);color:#fff;}
+.mc-opt.disabled{pointer-events:none;opacity:.45;}
+.card-del-btn{position:absolute;top:13px;right:13px;font-size:10px;color:var(--red);background:var(--red-bg);border:1px solid rgba(147,48,48,.18);padding:2px 8px;border-radius:99px;cursor:pointer;transition:all .15s;}
+.card-del-btn:hover{background:var(--red-soft);}
+
+/* REMOVED PANEL */
+.removed-panel{width:100%;max-width:var(--card-w);margin-bottom:14px;}
+.removed-toggle{width:100%;padding:8px 14px;background:var(--surface);border:1px solid var(--border);border-radius:10px;color:var(--muted);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;text-align:left;display:flex;justify-content:space-between;align-items:center;transition:all .15s;}
+.removed-toggle:hover{color:var(--text);}
+.removed-list{background:var(--surface);border:1px solid var(--border);border-top:none;border-radius:0 0 10px 10px;padding:10px 14px;display:none;max-height:200px;overflow-y:auto;}
+.removed-list.open{display:block;}
+.removed-item{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px;}
+.removed-item:last-child{border-bottom:none;}
+.restore-btn{font-size:11px;color:var(--c1);background:rgba(134,112,112,.1);border:1px solid rgba(134,112,112,.2);padding:2px 8px;border-radius:6px;cursor:pointer;flex-shrink:0;margin-left:10px;font-family:'DM Sans',sans-serif;}
+.restore-btn:hover{background:rgba(134,112,112,.2);}
+
+/* WORD LIST MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(58,42,42,.5);z-index:200;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:16px;width:min(520px,92vw);max-height:80vh;display:flex;flex-direction:column;overflow:hidden;}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 12px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.modal-title{font-size:16px;font-weight:600;font-family:'Lora',serif;color:var(--text);}
+.modal-badge{font-size:11px;padding:2px 10px;border-radius:99px;margin-left:8px;font-weight:500;}
+.badge-know{background:var(--green-bg);color:var(--green);}
+.badge-maybe{background:var(--amber-bg);color:var(--amber);}
+.badge-dont{background:var(--red-soft);color:var(--red);}
+.modal-close{width:27px;height:27px;border-radius:50%;border:1px solid var(--border);background:var(--bg);cursor:pointer;font-size:13px;color:var(--muted);display:flex;align-items:center;justify-content:center;transition:all .15s;font-family:'DM Sans',sans-serif;}
+.modal-close:hover{color:var(--text);border-color:var(--border2);}
+.modal-body{overflow-y:auto;padding:12px 20px 16px;}
+.modal-empty{text-align:center;color:var(--muted);font-size:14px;padding:28px 0;}
+.word-row{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);}
+.word-row:last-child{border-bottom:none;}
+.word-num{font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;min-width:20px;}
+.word-en{font-weight:500;color:var(--text);font-size:14px;font-family:'Lora',serif;}
+.word-ipa{font-size:11px;color:var(--c1);font-family:'DM Mono',monospace;}
+.word-vi{color:var(--muted);font-size:13px;}
+.modal-footer{padding:10px 20px;border-top:1px solid var(--border);flex-shrink:0;font-size:11px;color:var(--muted);text-align:center;}
+
+/* SUMMARY */
+.summary{text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:44px 36px;width:100%;max-width:var(--card-w);}
+.summary h2{font-size:26px;font-weight:600;margin-bottom:8px;font-family:'Lora',serif;color:var(--c1);}
+.summary p{color:var(--muted);font-size:14px;margin-bottom:26px;}
+.summary-grid{display:flex;gap:10px;justify-content:center;margin-bottom:26px;flex-wrap:wrap;}
+.summary-stat{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 20px;text-align:center;cursor:pointer;transition:all .15s;}
+.summary-stat:hover{border-color:var(--border2);transform:translateY(-1px);}
+.summary-stat .n{font-size:26px;font-weight:600;font-family:'DM Mono',monospace;}
+.summary-stat .l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:4px;}
+.btn-restart{padding:11px 26px;background:var(--c1);color:#F5EBEB;border:none;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity .15s;}
+.btn-restart:hover{opacity:.85;}
+
+/* KBD */
+.kbd-hint{font-size:10px;color:var(--muted);margin-top:8px;text-align:center;width:100%;max-width:var(--card-w);}
+.kbd-hint kbd{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-family:'DM Mono',monospace;font-size:10px;color:var(--text2);}
+
+/* ICON BTN */
+.icon-btn{padding:6px 12px;border-radius:8px;border:1px solid rgba(245,235,235,.35);background:rgba(245,235,235,.1);color:rgba(245,235,235,.7);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;}
+.icon-btn:hover{color:#F5EBEB;border-color:rgba(245,235,235,.6);}
+.icon-btn.on{color:var(--c3);border-color:rgba(228,208,208,.5);background:rgba(228,208,208,.15);}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--c1);border:1px solid var(--c2);color:#F5EBEB;padding:9px 18px;border-radius:10px;font-size:13px;opacity:0;transition:all .3s;pointer-events:none;z-index:999;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--c2);border-radius:3px;}
+
+@media(max-width:680px){
+  .sidebar{display:none;}
+  :root{--card-w:100%;}
+  .main{padding:20px 12px;}
+  .flip-word,.quiz-q,.mc-q{font-size:22px;}
+  .flip-meaning{font-size:18px;}
+  .flip-face,.quiz-card{padding:24px 18px 20px;}
+  .ca-btn{font-size:12px;padding:10px 5px;}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">TOEIC <span>ETS 2026</span></div>
+  <div class="header-right">
+    <button class="icon-btn" id="btnShuffle" onclick="toggleShuffle()">⇌ Trộn thẻ</button>
+  </div>
+</header>
+<div class="app">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main class="main" id="mainArea"></main>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div style="display:flex;align-items:center">
+        <span class="modal-title" id="modalTitle">Danh sách từ</span>
+        <span class="modal-badge" id="modalBadge"></span>
+      </div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SETS = {
+"LC01":[["carry","mang theo","/ˈkær.i/"],["remove","gỡ bỏ, cởi ra","/rɪˈmuːv/"],["pour","đổ, rót","/pɔːr/"],["beverage","đồ uống","/ˈbev.ər.ɪdʒ/"],["light fixture","thiết bị chiếu sáng, đèn","/ˈlaɪt ˌfɪks.tʃər/"],["install","lắp đặt","/ɪnˈstɔːl/"],["warehouse","kho hàng","/ˈwer.haʊs/"],["meeting minutes","biên bản cuộc họp","/ˈmiː.tɪŋ ˈmɪn.ɪts/"],["accounting","kế toán","/əˈkaʊn.tɪŋ/"],["assistant","trợ lý","/əˈsɪs.tənt/"],["account","tài khoản","/əˈkaʊnt/"],["analyst","nhà phân tích","/ˈæn.əl.ɪst/"],["decoration","đồ trang trí","/ˌdek.əˈreɪ.ʃən/"],["competent","có năng lực","/ˈkɑːm.pə.tənt/"],["retreat","chuyến nghỉ dưỡng, chuyến dã ngoại","/rɪˈtriːt/"],["solve","giải quyết","/sɑːlv/"],["departure","sự khởi hành","/dɪˈpɑːr.tʃər/"],["introduction","lời giới thiệu, phần mở đầu","/ˌɪn.trəˈdʌk.ʃən/"],["retirement","sự nghỉ hưu","/rɪˈtaɪər.mənt/"],["appointment","cuộc hẹn","/əˈpɔɪnt.mənt/"],["borrow","vay, mượn","/ˈbɑːr.oʊ/"],["brochure","tờ gấp quảng cáo","/broʊˈʃʊr/"],["confirmation","sự xác nhận","/ˌkɑːn.fɚˈmeɪ.ʃən/"],["process","quy trình","/ˈprɑː.ses/"],["expense","chi phí","/ɪkˈspens/"],["finance","tài chính","/ˈfaɪ.næns/"],["correct","đúng, chính xác","/kəˈrekt/"],["demonstration","buổi trình diễn","/ˌdem.ənˈstreɪ.ʃən/"],["charge","sạc, tính phí","/tʃɑːrdʒ/"],["device","thiết bị","/dɪˈvaɪs/"],["cost","tốn chi phí","/kɑːst/"],["extra","thêm, phụ","/ˈek.strə/"],["in charge of","phụ trách","/ɪn ˈtʃɑːrdʒ əv/"],["crew","đội, nhóm làm việc","/kruː/"],["available","có sẵn","/əˈveɪ.lə.bəl/"],["depend on","phụ thuộc vào","/dɪˈpend ɑːn/"],["addition","sự bổ sung","/əˈdɪʃ.ən/"],["consider","cân nhắc","/kənˈsɪd.ər/"],["lower","hạ thấp","/ˈloʊ.ər/"],["headquarters","trụ sở chính","/ˈhedˌkwɔːr.t̬ərz/"],["book","đặt chỗ","/bʊk/"],["regional","thuộc khu vực","/ˈriː.dʒən.əl/"],["performance","hiệu suất","/pɚˈfɔːr.məns/"],["advance","trước, sớm","/ədˈvæns/"],["payment","sự thanh toán","/ˈpeɪ.mənt/"],["required","được yêu cầu","/rɪˈkwaɪərd/"],["sign up for","đăng ký","/saɪn ʌp fɔːr/"],["competition","cuộc thi","/ˌkɑːm.pəˈtɪʃ.ən/"],["merchandise","hàng hóa","/ˈmɝː.tʃən.daɪs/"],["permit","giấy phép","/ˈpɝː.mɪt/"],["agree","đồng ý","/əˈɡriː/"],["annual","hằng năm","/ˈæn.ju.əl/"],["expand","mở rộng","/ɪkˈspænd/"],["take care of","chăm sóc, xử lý","/teɪk ker əv/"],["attendee","người tham dự","/ˌæt.ənˈdiː/"],["job opening","vị trí tuyển dụng","/dʒɑːb ˈoʊ.pən.ɪŋ/"],["author","tác giả","/ˈɔː.θər/"],["reserve","đặt trước","/rɪˈzɝːv/"],["revise","sửa đổi","/rɪˈvaɪz/"],["budget","ngân sách","/ˈbʌdʒ.ɪt/"],["get rid of","loại bỏ","/ɡet rɪd əv/"],["unfortunately","thật không may","/ʌnˈfɔːr.tʃən.ət.li/"],["operation","hoạt động","/ˌɑː.pəˈreɪ.ʃən/"],["application","đơn xin","/ˌæp.lɪˈkeɪ.ʃən/"],["directions","chỉ dẫn","/dəˈrek.ʃənz/"],["owner","chủ sở hữu","/ˈoʊ.nər/"],["location","địa điểm","/loʊˈkeɪ.ʃən/"],["local","địa phương","/ˈloʊ.kəl/"],["advantage","lợi thế","/ədˈvæn.tɪdʒ/"],["rental","sự cho thuê","/ˈren.t̬əl/"],["release","phát hành","/rɪˈliːs/"],["issue","vấn đề","/ˈɪʃ.uː/"],["secure","đảm bảo, đạt được","/sɪˈkjʊr/"],["conduct","tiến hành","/kənˈdʌkt/"],["negotiate","đàm phán","/nɪˈɡoʊ.ʃi.eɪt/"],["maintenance","bảo trì","/ˈmeɪn.tə.nəns/"],["randomly","ngẫu nhiên","/ˈræn.dəm.li/"],["malfunction","trục trặc","/mælˈfʌŋk.ʃən/"],["complete","hoàn thành","/kəmˈpliːt/"],["increase","tăng lên","/ɪnˈkriːs/"]],
+"LC02":[["hang","treo, mắc","/hæŋ/"],["luggage","hành lý, va-li","/ˈlʌɡ.ɪdʒ/"],["lean against","tựa vào","/liːn əˈɡenst/"],["railing","lan can, tay vịn","/ˈreɪ.lɪŋ/"],["vehicle","phương tiện","/ˈviː.ə.kəl/"],["stack","xếp chồng","/stæk/"],["reach for","vươn tay lấy","/riːtʃ fɔːr/"],["shelf","kệ, giá","/ʃelf/"],["set up","thiết lập, lắp đặt","/set ʌp/"],["postpone","hoãn lại","/poʊstˈpoʊn/"],["proposal","đề xuất, bản đề xuất","/prəˈpoʊ.zəl/"],["convenient","tiện lợi","/kənˈviː.ni.ənt/"],["take place","diễn ra","/teɪk pleɪs/"],["last","kéo dài","/læst/"],["rate","mức giá","/reɪt/"],["renovation","cải tạo","/ˌren.əˈveɪ.ʃən/"],["material","vật liệu","/məˈtɪr.i.əl/"],["fee","phí","/fiː/"],["discontinue","ngừng, chấm dứt","/ˌdɪs.kənˈtɪn.juː/"],["instructor","giảng viên","/ɪnˈstrʌk.tər/"],["cafeteria","nhà ăn","/ˌkæf.əˈtɪr.i.ə/"],["sold out","hết hàng","/soʊld aʊt/"],["strategy","chiến lược","/ˈstræt.ə.dʒi/"],["opposite","đối diện","/ˈɑː.pə.zɪt/"],["submit","nộp","/səbˈmɪt/"],["residential","thuộc khu dân cư","/ˌrez.ɪˈden.ʃəl/"],["broken","bị hỏng","/ˈbroʊ.kən/"],["complain","phàn nàn","/kəmˈpleɪn/"],["instructions","hướng dẫn","/ɪnˈstrʌk.ʃənz/"],["expired","hết hạn","/ɪkˈspaɪərd/"],["volunteer","tình nguyện viên; làm tình nguyện","/ˌvɑː.lənˈtɪr/"],["approval","sự chấp thuận","/əˈpruː.vəl/"],["access","quyền truy cập","/ˈæk.ses/"],["transportation","vận chuyển","/ˌtræn.spɚˈteɪ.ʃən/"],["promotional","quảng bá","/prəˈmoʊ.ʃə.nəl/"],["currently","hiện tại","/ˈkɝː.ənt.li/"],["address","giải quyết","/əˈdres/"],["decline","sự suy giảm; giảm sút","/dɪˈklaɪn/"],["organize","tổ chức","/ˈɔːr.ɡə.naɪz/"],["celebrity","người nổi tiếng","/səˈleb.rə.ti/"],["sponsor","nhà tài trợ","/ˈspɑːn.sər/"],["reduce","giảm","/rɪˈduːs/"],["property","tài sản, bất động sản","/ˈprɑː.pɚ.ti/"],["reward","thưởng","/rɪˈwɔːrd/"],["demand","nhu cầu","/dɪˈmænd/"],["potential","tiềm năng","/pəˈten.ʃəl/"],["candidate","ứng viên","/ˈkæn.də.deɪt/"],["competitor","đối thủ","/kəmˈpet.ə.t̬ɚ/"],["venue","địa điểm tổ chức","/ˈven.juː/"],["former","trước đây","/ˈfɔːr.mɚ/"],["résumé","sơ yếu lý lịch","/ˈrez.ə.meɪ/"],["arrange","sắp xếp","/əˈreɪndʒ/"],["colleague","đồng nghiệp","/ˈkɑː.liːɡ/"],["appropriate","phù hợp","/əˈproʊ.pri.ət/"],["recruitment","tuyển dụng","/rɪˈkruːt.mənt/"],["reject","từ chối","/rɪˈdʒekt/"],["assistance","sự hỗ trợ","/əˈsɪs.təns/"],["affordable","giá phải chăng","/əˈfɔːr.də.bəl/"],["invitation","lời mời","/ˌɪn.vɪˈteɪ.ʃən/"],["typically","thường thường","/ˈtɪp.ɪ.kəl.i/"],["merger","sáp nhập","/ˈmɝː.dʒɚ/"],["durable","bền","/ˈdʊr.ə.bəl/"],["justify","chứng minh là hợp lý","/ˈdʒʌs.tɪ.faɪ/"],["inspection","kiểm tra","/ɪnˈspek.ʃən/"],["prototype","mẫu thử","/ˈproʊ.t̬ə.taɪp/"],["originally","ban đầu","/əˈrɪdʒ.ə.nəl.i/"],["share","chia sẻ","/ʃer/"],["shorten","rút ngắn","/ˈʃɔːr.tən/"],["accept","chấp nhận","/əkˈsept/"],["loan","khoản vay","/loʊn/"],["layout","bố cục","/ˈleɪ.aʊt/"],["proof","bằng chứng","/pruːf/"],["insurance","bảo hiểm","/ɪnˈʃʊr.əns/"],["upcoming","sắp tới","/ˈʌpˌkʌm.ɪŋ/"],["opportunity","cơ hội","/ˌɑː.pɚˈtuː.nə.t̬i/"],["brief","ngắn gọn","/briːf/"],["screen","sàng lọc","/skriːn/"],["invoice","hóa đơn","/ˈɪn.vɔɪs/"],["incorrect","không chính xác","/ˌɪn.kəˈrekt/"],["frequent","thường xuyên","/ˈfriː.kwənt/"]],
+"LC03":[["fix","sửa chữa, khắc phục","/fɪks/"],["pedestrian","người đi bộ","/pəˈdes.tri.ən/"],["attend","tham dự","/əˈtend/"],["face","đối mặt, hướng về","/feɪs/"],["certificate","chứng chỉ","/sɚˈtɪf.ɪ.kət/"],["press conference","họp báo","/pres ˈkɑːn.fər.əns/"],["weigh","nặng, cân","/weɪ/"],["quarter","quý","/ˈkwɔːr.t̬ɚ/"],["directory","danh bạ","/dəˈrek.tɚ.ri/"],["be supposed to","được cho là, phải","/bi səˈpoʊzd tuː/"],["replace","thay thế","/rɪˈpleɪs/"],["lead","dẫn dắt; sự dẫn đầu","/liːd/"],["award-winning","đạt giải thưởng","/əˈwɔːrd ˌwɪn.ɪŋ/"],["supplies","đồ dùng, vật tư","/səˈplaɪz/"],["storage","lưu trữ","/ˈstɔːr.ɪdʒ/"],["manufacturer","nhà sản xuất","/ˌmæn.jəˈfæk.tʃɚ/"],["measures","biện pháp","/ˈmeʒ.ɚz/"],["success","thành công","/səkˈses/"],["upstairs","ở tầng trên","/ˌʌpˈsterz/"],["draft","bản nháp","/dræft/"],["appreciate","đánh giá cao, cảm kích","/əˈpriː.ʃi.eɪt/"],["extend","gia hạn, mở rộng","/ɪkˈstend/"],["warranty","bảo hành","/ˈwɔːr.ən.t̬i/"],["qualification","trình độ, bằng cấp","/ˌkwɑː.lə.fɪˈkeɪ.ʃən/"],["unexpected","bất ngờ","/ˌʌn.ɪkˈspek.tɪd/"],["floor plan","sơ đồ mặt bằng","/flɔːr plæn/"],["architect","kiến trúc sư","/ˈɑːr.kə.tekt/"],["inspect","kiểm tra","/ɪnˈspekt/"],["approximately","khoảng","/əˈprɑːk.sə.mət.li/"],["recommendation","sự đề xuất","/ˌrek.ə.menˈdeɪ.ʃən/"],["patron","khách hàng","/ˈpeɪ.trən/"],["regular","thường xuyên","/ˈreɡ.jə.lɚ/"],["deposit","tiền đặt cọc","/dɪˈpɑː.zɪt/"],["reschedule","dời lịch","/ˌriːˈskedʒ.uːl/"],["prescription","đơn thuốc","/prɪˈskrɪp.ʃən/"],["inconvenient","bất tiện","/ˌɪn.kənˈviː.ni.ənt/"],["medication","thuốc","/ˌmed.ɪˈkeɪ.ʃən/"],["inventory","hàng tồn kho","/ˈɪn.vən.tɔːr.i/"],["drop","giảm","/drɑːp/"],["stand out","nổi bật","/stænd aʊt/"],["input","ý kiến đóng góp","/ˈɪn.pʊt/"],["athlete","vận động viên","/ˈæθ.liːt/"],["consult","tham khảo, hỏi ý kiến","/kənˈsʌlt/"],["faulty","bị lỗi","/ˈfɔːl.ti/"],["understaffed","thiếu nhân sự","/ˌʌn.dɚˈstæft/"],["feature","nêu bật, giới thiệu","/ˈfiː.tʃɚ/"],["public","công khai","/ˈpʌb.lɪk/"],["expire","hết hạn","/ɪkˈspaɪr/"],["archive","kho lưu trữ","/ˈɑːr.kaɪv/"],["verify","xác minh","/ˈver.ɪ.faɪ/"],["confirm","xác nhận","/kənˈfɝːm/"],["deadline","hạn chót","/ˈded.laɪn/"],["apply for","nộp đơn xin","/əˈplaɪ fɔːr/"],["renew","gia hạn","/rɪˈnuː/"],["subscription","sự đăng ký","/səbˈskrɪp.ʃən/"],["appear","xuất hiện","/əˈpɪr/"],["nominate","đề cử","/ˈnɑː.mə.neɪt/"],["refund","hoàn tiền","/ˈriː.fʌnd/"],["goods","hàng hóa","/ɡʊdz/"],["authority","thẩm quyền","/əˈθɔːr.ə.t̬i/"],["transaction","giao dịch","/trænˈzæk.ʃən/"],["efficiently","hiệu quả","/ɪˈfɪʃ.ənt.li/"],["significant","đáng kể","/sɪɡˈnɪf.ə.kənt/"],["advertisement","quảng cáo","/ˌæd.vɚˈtaɪz.mənt/"],["regulation","quy định","/ˌreɡ.jəˈleɪ.ʃən/"],["organic","hữu cơ","/ɔːrˈɡæn.ɪk/"],["entirely","hoàn toàn","/ɪnˈtaɪr.li/"],["individual","cá nhân","/ˌɪn.dəˈvɪdʒ.u.əl/"],["nutritional","dinh dưỡng","/nuːˈtrɪʃ.ə.nəl/"],["investment","đầu tư","/ɪnˈvest.mənt/"],["donate","quyên góp","/ˈdoʊ.neɪt/"],["charity","tổ chức từ thiện","/ˈtʃer.ə.t̬i/"],["unavailable","không có sẵn","/ˌʌn.əˈveɪ.lə.bəl/"],["participate in","tham gia","/pɑːrˈtɪs.ə.peɪt ɪn/"],["relocate","chuyển địa điểm","/ˌriː.loʊˈkeɪt/"],["affect","ảnh hưởng","/əˈfekt/"],["condition","điều kiện, tình trạng","/kənˈdɪʃ.ən/"],["reference","thư giới thiệu","/ˈref.ər.əns/"],["hygienist","chuyên viên vệ sinh","/haɪˈdʒiː.nɪst/"],["reimbursement","hoàn trả chi phí","/ˌriː.ɪmˈbɝːs.mənt/"]],
+"LC04":[["cross","băng qua, đi ngang","/krɔːs/"],["traffic","giao thông","/ˈtræf.ɪk/"],["put together","lắp ráp, ghép lại","/pʊt təˈɡeð.ɚ/"],["empty","làm trống, đổ hết","/ˈemp.ti/"],["reservation","sự đặt chỗ","/ˌrez.ɚˈveɪ.ʃən/"],["commute","đi làm/đi học hằng ngày","/kəˈmjuːt/"],["usually","thường xuyên","/ˈjuː.ʒu.ə.li/"],["negative","tiêu cực","/ˈneɡ.ə.t̬ɪv/"],["job posting","thông báo tuyển dụng","/dʒɑːb ˈpoʊ.stɪŋ/"],["council","hội đồng","/ˈkaʊn.səl/"],["review","đánh giá; xem xét","/rɪˈvjuː/"],["shift","ca làm việc","/ʃɪft/"],["valid","hợp lệ","/ˈvæl.ɪd/"],["identification","giấy tờ tùy thân","/aɪˌden.t̬ə.fɪˈkeɪ.ʃən/"],["post","đăng tải","/poʊst/"],["transfer","chuyển, điều chuyển","/trænsˈfɝː/"],["in time","đúng giờ","/ɪn taɪm/"],["in person","trực tiếp","/ɪn ˈpɝː.sən/"],["tenant","người thuê nhà","/ˈten.ənt/"],["particular","cụ thể","/pɚˈtɪk.jə.lɚ/"],["district","khu vực","/ˈdɪs.trɪkt/"],["routinely","thường lệ","/ruːˈtiːn.li/"],["congested","ùn tắc","/kənˈdʒes.tɪd/"],["temporarily","tạm thời","/ˌtem.pəˈrer.ə.li/"],["ingredient","thành phần","/ɪnˈɡriː.di.ənt/"],["fairly","khá, tương đối","/ˈfer.li/"],["guarantee","bảo đảm","/ˌɡer.ənˈtiː/"],["forward","chuyển tiếp","/ˈfɔːr.wɚd/"],["household","hộ gia đình","/ˈhaʊs.hoʊld/"],["industrial","công nghiệp","/ɪnˈdʌs.tri.əl/"],["textile","dệt may","/ˈtek.staɪl/"],["pharmaceutical","dược phẩm","/ˌfɑːr.məˈsuː.tɪ.kəl/"],["skilled","có tay nghề","/skɪld/"],["details","chi tiết","/ˈdiː.teɪlz/"],["overseas","ở nước ngoài","/ˌoʊ.vɚˈsiːz/"],["vendor","nhà cung cấp","/ˈven.dɚ/"],["timeline","lịch trình","/ˈtaɪm.laɪn/"],["appearance","sự xuất hiện","/əˈpɪr.əns/"],["act","hành động; diễn xuất","/ækt/"],["fill","làm đầy","/fɪl/"],["revised","đã chỉnh sửa","/rɪˈvaɪzd/"],["workstation","trạm làm việc","/ˈwɝːkˌsteɪ.ʃən/"],["unpredictability","tính khó đoán","/ˌʌn.prɪˌdɪk.təˈbɪl.ə.ti/"],["in advance","trước","/ɪn ədˈvæns/"],["collection","bộ sưu tập","/kəˈlek.ʃən/"],["positive","tích cực","/ˈpɑː.zə.t̬ɪv/"],["contribution","sự đóng góp","/ˌkɑːn.trəˈbjuː.ʃən/"],["recognize","công nhận","/ˈrek.əɡ.naɪz/"],["priority","ưu tiên","/praɪˈɔːr.ə.t̬i/"],["exceptional","xuất sắc","/ɪkˈsep.ʃə.nəl/"],["criticism","sự chỉ trích","/ˈkrɪt̬.ə.sɪ.zəm/"],["accurate","chính xác","/ˈæk.jɚ.ət/"],["outcome","kết quả","/ˈaʊt.kʌm/"],["encourage","khuyến khích","/ɪnˈkɝː.ɪdʒ/"],["focus on","tập trung vào","/ˈfoʊ.kəs ɑːn/"],["definitely","chắc chắn","/ˈdef.ɪ.nɪt.li/"],["entire","toàn bộ","/ɪnˈtaɪr/"],["knowledgeable","hiểu biết","/ˈnɑː.lɪ.dʒə.bəl/"],["own","sở hữu","/oʊn/"],["stock","tồn kho","/stɑːk/"],["illustrator","họa sĩ minh họa","/ˈɪl.ə.streɪ.t̬ɚ/"],["temporary","tạm thời","/ˈtem.pə.rer.i/"],["concerned","lo ngại","/kənˈsɝːnd/"],["statement","bản sao kê","/ˈsteɪt.mənt/"],["abroad","ở nước ngoài","/əˈbrɔːd/"],["clarify","làm rõ","/ˈkler.ə.faɪ/"],["resource","tài nguyên","/ˈriː.sɔːrs/"],["fertilizer","phân bón","/ˈfɝː.t̬əl.aɪ.zɚ/"],["tolerant","khoan dung","/ˈtɑː.lɚ.ənt/"],["irrigation","tưới tiêu","/ˌɪr.əˈɡeɪ.ʃən/"],["disruption","sự gián đoạn","/dɪsˈrʌp.ʃən/"],["multiple","nhiều","/ˈmʌl.tə.pəl/"],["discover","phát hiện","/dɪˈskʌv.ɚ/"],["restore","khôi phục","/rɪˈstɔːr/"],["authentic","xác thực","/ɔːˈθen.tɪk/"],["recruit","tuyển dụng","/rɪˈkruːt/"],["challenging","đầy thử thách","/ˈtʃæl.ɪn.dʒɪŋ/"],["unfavorable","bất lợi","/ʌnˈfeɪ.vɚ.ə.bəl/"],["prospective","tiềm năng","/prəˈspek.tɪv/"],["persuade","thuyết phục","/pɚˈsweɪd/"]],
+"LC05":[["container","vật chứa, thùng","/kənˈteɪ.nɚ/"],["information","thông tin","/ˌɪn.fɚˈmeɪ.ʃən/"],["seal","niêm phong, đóng kín","/siːl/"],["rack","giá đỡ, kệ","/ræk/"],["crowded","đông đúc","/ˈkraʊ.dɪd/"],["inspector","nhân viên kiểm tra","/ɪnˈspek.tɚ/"],["exterior","bên ngoài","/ɪkˈstɪr.i.ɚ/"],["due","đến hạn","/djuː/"],["bill","hóa đơn","/bɪl/"],["fund-raising","gây quỹ","/ˈfʌndˌreɪ.zɪŋ/"],["representative","đại diện","/ˌrep.rɪˈzen.t̬ə.tɪv/"],["promote","thăng chức; quảng bá","/prəˈmoʊt/"],["registration","sự đăng ký","/ˌredʒ.ɪˈstreɪ.ʃən/"],["quarterly","hàng quý","/ˈkwɔːr.t̬ɚ.li/"],["include","bao gồm","/ɪnˈkluːd/"],["adjust","điều chỉnh","/əˈdʒʌst/"],["pitch","bài thuyết trình chào bán","/pɪtʃ/"],["analysis","phân tích","/əˈnæl.ə.sɪs/"],["greet","chào đón","/ɡriːt/"],["current","hiện tại","/ˈkɝː.ənt/"],["estimate","ước tính","/ˈes.tə.meɪt/"],["contract","hợp đồng","/ˈkɑːn.trækt/"],["onboarding","đào tạo hội nhập","/ˈɑːnˌbɔːr.dɪŋ/"],["institution","tổ chức","/ˌɪn.stɪˈtuː.ʃən/"],["previous","trước đó","/ˈpriː.vi.əs/"],["meet","đáp ứng","/miːt/"],["supplier","nhà cung cấp","/səˈplaɪ.ɚ/"],["target audience","đối tượng mục tiêu","/ˈtɑːr.ɡɪt ˈɔː.di.əns/"],["develop","phát triển","/dɪˈvel.əp/"],["launch","ra mắt","/lɔːntʃ/"],["challenge","thách thức","/ˈtʃæl.ɪndʒ/"],["doubtful","nghi ngờ","/ˈdaʊt.fəl/"],["suggestion","gợi ý","/səɡˈdʒes.tʃən/"],["associate","đồng nghiệp","/əˈsoʊ.si.eɪt/"],["highlight","nêu bật","/ˈhaɪ.laɪt/"],["catch up","theo kịp","/kætʃ ʌp/"],["organization","tổ chức","/ˌɔːr.ɡə.nəˈzeɪ.ʃən/"],["miss","bỏ lỡ","/mɪs/"],["avoid","tránh","/əˈvɔɪd/"],["bid","giá thầu","/bɪd/"],["renovate","cải tạo","/ˈren.ə.veɪt/"],["compile","tổng hợp","/kəmˈpaɪl/"],["comment","nhận xét","/ˈkɑː.ment/"],["recurring","lặp lại","/rɪˈkɝː.ɪŋ/"],["complaint","khiếu nại","/kəmˈpleɪnt/"],["enlarge","mở rộng","/ɪnˈlɑːrdʒ/"],["take down","tháo dỡ","/teɪk daʊn/"],["reception","đón tiếp; tiệc tiếp tân","/rɪˈsep.ʃən/"],["recycling","tái chế","/riːˈsaɪ.klɪŋ/"],["recent","gần đây","/ˈriː.sənt/"],["match","phù hợp, khớp","/mætʃ/"],["management","ban quản lý","/ˈmæn.ɪdʒ.mənt/"],["progress","tiến triển","/ˈprɑː.ɡres/"],["expedite","đẩy nhanh","/ˈek.spə.daɪt/"],["explain","giải thích","/ɪkˈspleɪn/"],["attempt","cố gắng","/əˈtempt/"],["resolve","giải quyết","/rɪˈzɑːlv/"],["assemble","lắp ráp","/əˈsem.bəl/"],["attract","thu hút","/əˈtrækt/"],["summary","tóm tắt","/ˈsʌm.ə.ri/"],["trim","cắt gọn","/trɪm/"],["figure","con số","/ˈfɪɡ.jɚ/"],["branch","chi nhánh","/bræntʃ/"],["achieve","đạt được","/əˈtʃiːv/"],["certification","chứng nhận","/ˌsɝː.t̬ə.fɪˈkeɪ.ʃən/"],["submission","bài nộp","/səbˈmɪʃ.ən/"],["emphasize","nhấn mạnh","/ˈem.fə.saɪz/"],["designated","được chỉ định","/ˈdez.ɪɡ.neɪ.tɪd/"],["culinary","thuộc ẩm thực","/ˈkjuː.lə.ner.i/"],["a variety of","nhiều loại","/ə vəˈraɪ.ə.t̬i əv/"],["original","nguyên bản","/əˈrɪdʒ.ə.nəl/"],["focus","trọng tâm","/ˈfoʊ.kəs/"],["popularity","sự phổ biến","/ˌpɑː.pjəˈler.ə.t̬i/"],["founder","người sáng lập","/ˈfaʊn.dɚ/"],["outstanding","nổi bật","/aʊtˈstæn.dɪŋ/"],["lack","thiếu","/læk/"],["qualified","đủ điều kiện","/ˈkwɑː.lə.faɪd/"],["applicant","người nộp đơn","/ˈæp.lɪ.kənt/"],["unique","độc đáo","/juˈniːk/"],["income","thu nhập","/ˈɪn.kʌm/"]],
+"LC06":[["repair","sửa chữa","/rɪˈper/"],["tie","buộc, thắt","/taɪ/"],["board","lên (xe/tàu/máy bay)","/bɔːrd/"],["doorway","cửa ra vào","/ˈdɔːr.weɪ/"],["thorough","kỹ lưỡng, triệt để","/ˈθɝː.oʊ/"],["ship","vận chuyển, gửi hàng","/ʃɪp/"],["voucher","phiếu mua hàng","/ˈvaʊ.tʃɚ/"],["signature","chữ ký","/ˈsɪɡ.nə.tʃɚ/"],["lease","hợp đồng thuê","/liːs/"],["replacement","sự thay thế","/rɪˈpleɪs.mənt/"],["recently","gần đây","/ˈriː.sənt.li/"],["elect","bầu chọn","/ɪˈlekt/"],["mayor","thị trưởng","/ˈmeɪ.ɚ/"],["research","nghiên cứu","/rɪˈsɝːtʃ/"],["open position","vị trí trống","/ˈoʊ.pən pəˈzɪʃ.ən/"],["store","lưu trữ","/stɔːr/"],["protocol","quy trình, nghi thức","/ˈproʊ.t̬ə.kɑːl/"],["commercial","quảng cáo","/kəˈmɝː.ʃəl/"],["advertising","quảng cáo","/ˈæd.vɚ.taɪ.zɪŋ/"],["exploration","thám hiểm","/ˌek.spləˈreɪ.ʃən/"],["approve","phê duyệt","/əˈpruːv/"],["exit","lối ra","/ˈeɡ.zɪt/"],["landscaping","thiết kế cảnh quan","/ˈlænd.skeɪ.pɪŋ/"],["reminder","lời nhắc","/rɪˈmaɪn.dɚ/"],["vote","bỏ phiếu","/voʊt/"],["deserve","xứng đáng","/dɪˈzɝːv/"],["honor","danh dự; tôn vinh","/ˈɑː.nɚ/"],["attention","sự chú ý","/əˈten.ʃən/"],["celebrate","kỷ niệm","/ˈsel.ə.breɪt/"],["facility","cơ sở vật chất","/fəˈsɪl.ə.t̬i/"],["list","liệt kê","/lɪst/"],["coworker","đồng nghiệp","/ˈkoʊˌwɝː.kɚ/"],["abstract","trừu tượng","/ˈæb.strækt/"],["pack","đóng gói","/pæk/"],["cover","đề cập, đưa tin","/ˈkʌv.ɚ/"],["funding","nguồn vốn","/ˈfʌn.dɪŋ/"],["resident","cư dân","/ˈrez.ə.dənt/"],["expansion","sự mở rộng","/ɪkˈspæn.ʃən/"],["initiative","sáng kiến","/ɪˈnɪʃ.ə.t̬ɪv/"],["inquire","hỏi, thăm dò","/ɪnˈkwaɪr/"],["specifications","thông số kỹ thuật","/ˌspes.ə.fɪˈkeɪ.ʃənz/"],["source","nguồn","/sɔːrs/"],["mechanic","thợ sửa máy","/məˈkæn.ɪk/"],["accountant","kế toán viên","/əˈkaʊn.tənt/"],["expedition","chuyến thám hiểm","/ˌek.spəˈdɪʃ.ən/"],["overnight","qua đêm","/ˌoʊ.vɚˈnaɪt/"],["rent","thuê","/rent/"],["disagree","không đồng ý","/ˌdɪs.əˈɡriː/"],["route","tuyến đường","/ruːt/"],["coordinator","người điều phối","/koʊˈɔːr.də.neɪ.t̬ɚ/"],["freezing","rét buốt","/ˈfriː.zɪŋ/"],["temperature","nhiệt độ","/ˈtem.pɚ.ə.tʃɚ/"],["fabric","vải","/ˈfæb.rɪk/"],["translate","dịch","/trænsˈleɪt/"],["rush","vội vàng","/rʌʃ/"],["unusually","bất thường","/ʌnˈjuː.ʒu.ə.li/"],["additional","bổ sung","/əˈdɪʃ.ə.nəl/"],["day off","ngày nghỉ","/deɪ ɔːf/"],["contain","chứa đựng","/kənˈteɪn/"],["anniversary","kỷ niệm","/ˌæn.əˈvɝː.sɚ.i/"],["banquet","yến tiệc","/ˈbæŋ.kwɪt/"],["announcement","thông báo","/əˈnaʊns.mənt/"],["host","tổ chức","/hoʊst/"],["destination","điểm đến","/ˌdes.təˈneɪ.ʃən/"],["accommodate","đáp ứng","/əˈkɑː.mə.deɪt/"],["exhibit","trưng bày","/ɪɡˈzɪb.ɪt/"],["claim","yêu cầu","/kleɪm/"],["term","thuật ngữ","/tɝːm/"],["professional","chuyên nghiệp","/prəˈfeʃ.ə.nəl/"],["inaccurate","không chính xác","/ɪnˈæk.jɚ.ət/"],["profession","nghề nghiệp","/prəˈfeʃ.ən/"],["definition","định nghĩa","/ˌdef.əˈnɪʃ.ən/"],["managerial","thuộc quản lý","/ˌmæn.əˈdʒɪr.i.əl/"],["supervisor","giám sát viên","/ˈsuː.pɚ.vaɪ.zɚ/"],["consumer","người tiêu dùng","/kənˈsuː.mɚ/"],["distribute","phân phối","/dɪˈstrɪb.juːt/"],["transport","vận chuyển","/trænˈspɔːrt/"],["afford","có đủ khả năng chi trả","/əˈfɔːrd/"],["restoration","sự phục hồi","/ˌres.təˈreɪ.ʃən/"],["shortage","sự thiếu hụt","/ˈʃɔːr.t̬ɪdʒ/"]],
+"LC07":[["garage","ga-ra, bãi đỗ xe","/gəˈrɑːʒ/"],["liquid","chất lỏng","/ˈlɪk.wɪd/"],["bulletin board","bảng thông báo","/ˈbʊl.ə.tɪn bɔːrd/"],["occupied","đang được sử dụng","/ˈɑː.kjə.paɪd/"],["committee","ủy ban","/kəˈmɪt.i/"],["layover","điểm/quãng quá cảnh","/ˈleɪˌoʊ.vɚ/"],["astronomy","thiên văn học","/əˈstrɑː.nə.mi/"],["astronaut","phi hành gia","/ˈæs.trə.nɑːt/"],["fit","phù hợp","/fɪt/"],["cookware","dụng cụ nấu ăn","/ˈkʊk.wer/"],["agreement","thỏa thuận, hợp đồng","/əˈɡriː.mənt/"],["supervise","giám sát","/ˈsuː.pɚ.vaɪz/"],["forecast","dự báo","/ˈfɔːr.kæst/"],["depart","khởi hành","/dɪˈpɑːrt/"],["short-staffed","thiếu nhân viên","/ˌʃɔːrtˈstæft/"],["storefront","mặt tiền cửa hàng","/ˈstɔːr.frʌnt/"],["vacant","trống, bỏ trống","/ˈveɪ.kənt/"],["analyze","phân tích","/ˈæn.ə.laɪz/"],["demonstrate","trình diễn, chứng minh","/ˈdem.ən.streɪt/"],["itinerary","lịch trình","/aɪˈtɪn.ə.rer.i/"],["realize","nhận ra","/ˈrɪə.laɪz/"],["distracting","gây xao nhãng","/dɪˈstræk.tɪŋ/"],["flavor","hương vị","/ˈfleɪ.vɚ/"],["expert","chuyên gia","/ˈek.spɝːt/"],["extension","sự gia hạn, mở rộng","/ɪkˈsten.ʃən/"],["overtime","làm thêm giờ","/ˈoʊ.vɚ.taɪm/"],["exchange","trao đổi","/ɪksˈtʃeɪndʒ/"],["receipt","biên lai","/rɪˈsiːt/"],["ancient","cổ đại","/ˈeɪn.ʃənt/"],["civilization","nền văn minh","/ˌsɪv.əl.əˈzeɪ.ʃən/"],["last-minute","vào phút chót","/ˌlæstˈmɪn.ɪt/"],["expertise","chuyên môn","/ˌek.spɚˈtiːz/"],["memorable","đáng nhớ","/ˈmem.ər.ə.bəl/"],["immediately","ngay lập tức","/ɪˈmiː.di.ət.li/"],["fair","hội chợ","/fer/"],["demolition","sự phá dỡ","/ˌdem.əˈlɪʃ.ən/"],["involvement","sự tham gia","/ɪnˈvɑːlv.mənt/"],["invest","đầu tư","/ɪnˈvest/"],["substantial","đáng kể","/səbˈstæn.ʃəl/"],["press","báo chí","/pres/"],["improve","cải thiện","/ɪmˈpruːv/"],["partial","một phần","/ˈpɑːr.ʃəl/"],["motivate","thúc đẩy","/ˈmoʊ.tɪ.veɪt/"],["reassurance","sự trấn an","/ˌriː.əˈʃʊr.əns/"],["misunderstanding","sự hiểu lầm","/ˌmɪs.ʌn.dɚˈstæn.dɪŋ/"],["specific","cụ thể","/spəˈsɪf.ɪk/"],["guideline","hướng dẫn","/ˈɡaɪd.laɪn/"],["practical","thực tế","/ˈpræk.tɪ.kəl/"],["disposal","sự xử lý","/dɪˈspoʊ.zəl/"],["determine","xác định","/dɪˈtɝː.mɪn/"],["protective","bảo vệ","/prəˈtek.tɪv/"],["represent","đại diện","/ˌrep.rɪˈzent/"],["approach","tiếp cận","/əˈproʊtʃ/"],["yield","sản lượng","/jiːld/"],["assembly","sự lắp ráp","/əˈsem.bli/"],["authorize","ủy quyền","/ˈɔː.θə.raɪz/"],["margin","lề, biên độ","/ˈmɑːr.dʒɪn/"],["adjustment","sự điều chỉnh","/əˈdʒʌst.mənt/"],["broadcast","phát sóng","/ˈbrɔːd.kæst/"],["present","hiện tại","/ˈprez.ənt/"],["certainly","chắc chắn","/ˈsɝː.tən.li/"],["policy","chính sách","/ˈpɑː.lə.si/"],["achievement","thành tựu","/əˈtʃiːv.mənt/"],["feedback","phản hồi","/ˈfiːd.bæk/"],["excuse","lý do, cái cớ","/ɪkˈskjuːs/"],["disappointment","sự thất vọng","/ˌdɪs.əˈpɔɪnt.mənt/"],["aboard","trên tàu","/əˈbɔːrd/"],["renowned","nổi tiếng","/rɪˈnaʊnd/"],["inconvenience","sự bất tiện","/ˌɪn.kənˈviː.ni.əns/"],["architectural","thuộc kiến trúc","/ˌɑːr.kəˈtek.tʃɚ.əl/"],["landmark","địa danh nổi bật","/ˈlænd.mɑːrk/"],["connection","mối liên hệ","/kəˈnek.ʃən/"],["express","nhanh, tốc hành","/ɪkˈspres/"],["caution","sự thận trọng","/ˈkɔː.ʃən/"],["conservation","bảo tồn","/ˌkɑːn.sɚˈveɪ.ʃən/"],["catering","dịch vụ ăn uống","/ˈkeɪ.t̬ɚ.ɪŋ/"],["urban","thuộc đô thị","/ˈɝː.bən/"],["suburban","thuộc ngoại ô","/səˈbɝː.bən/"],["rating","xếp hạng","/ˈreɪ.t̬ɪŋ/"],["organization","tổ chức","/ˌɔːr.ɡə.nəˈzeɪ.ʃən/"]],
+"LC08":[["flowerpot","chậu hoa","/ˈflaʊ.ɚ.pɑːt/"],["rug","thảm","/rʌɡ/"],["covered","có mái che","/ˈkʌv.ɚd/"],["patio","sân hiên","/ˈpæt.i.oʊ/"],["intersection","giao lộ","/ˌɪn.tɚˈsek.ʃən/"],["flyer","tờ rơi","/ˈflaɪ.ɚ/"],["ceiling","trần nhà","/ˈsiː.lɪŋ/"],["unload","dỡ hàng","/ʌnˈloʊd/"],["climb","leo, trèo","/klaɪm/"],["rake","cào, cào gom","/reɪk/"],["alert","cảnh báo","/əˈlɝːt/"],["agenda","chương trình nghị sự","/əˈdʒen.də/"],["informational","cung cấp thông tin","/ˌɪn.fɚˈmeɪ.ʃə.nəl/"],["satisfaction","sự hài lòng","/ˌsæt.ɪsˈfæk.ʃən/"],["predict","dự đoán","/prɪˈdɪkt/"],["assignment","bài/việc được giao","/əˈsaɪn.mənt/"],["productive","năng suất","/prəˈdʌk.tɪv/"],["comfortable","thoải mái","/ˈkʌm.fɚ.t̬ə.bəl/"],["laboratory","phòng thí nghiệm","/ˈlæb.rə.tɔːr.i/"],["worth","đáng giá","/wɝːθ/"],["apply","áp dụng","/əˈplaɪ/"],["calculate","tính toán","/ˈkæl.kjə.leɪt/"],["degree","độ","/dɪˈɡriː/"],["monitor","theo dõi","/ˈmɑː.nə.t̬ɚ/"],["incomplete","chưa hoàn chỉnh","/ˌɪn.kəmˈpliːt/"],["insufficient","không đủ","/ˌɪn.səˈfɪʃ.ənt/"],["equipment","thiết bị","/ɪˈkwɪp.mənt/"],["rare","hiếm","/rer/"],["practice","thực hành","/ˈpræk.tɪs/"],["publicity","sự quảng bá","/pʌbˈlɪs.ə.t̬i/"],["wing","khu phụ, cánh","/wɪŋ/"],["city hall","tòa thị chính","/ˈsɪt.i hɔːl/"],["create","tạo ra","/kriˈeɪt/"],["official","quan chức","/əˈfɪʃ.əl/"],["construction","xây dựng","/kənˈstrʌk.ʃən/"],["soil","đất","/sɔɪl/"],["agriculture","nông nghiệp","/ˈæɡ.rɪ.kʌl.tʃɚ/"],["curious","tò mò","/ˈkjʊr.i.əs/"],["improvement","sự cải tiến","/ɪmˈpruːv.mənt/"],["script","kịch bản","/skrɪpt/"],["episode","tập (chương trình)","/ˈep.ə.soʊd/"],["performer","nghệ sĩ biểu diễn","/pɚˈfɔːr.mɚ/"],["outdoor","ngoài trời","/ˈaʊt.dɔːr/"],["flat rate","mức giá cố định","/flæt reɪt/"],["varied","đa dạng","/ˈver.id/"],["machinery","máy móc","/məˈʃiː.nɚ.i/"],["automated","tự động hóa","/ˈɔː.t̬ə.meɪ.t̬ɪd/"],["transplant","cấy ghép","/trænsˈplænt/"],["handle","xử lý","/ˈhæn.dəl/"],["amazement","sự kinh ngạc","/əˈmeɪz.mənt/"],["inclement weather","thời tiết khắc nghiệt","/ɪnˈklem.ənt ˈweð.ɚ/"],["doubt","nghi ngờ","/daʊt/"],["organizer","người tổ chức","/ˈɔːr.ɡə.naɪ.zɚ/"],["rebook","đặt lại","/ˌriːˈbʊk/"],["misinformation","thông tin sai lệch","/ˌmɪs.ɪn.fɚˈmeɪ.ʃən/"],["compliment","lời khen","/ˈkɑːm.plə.mənt/"],["pillow","gối","/ˈpɪl.oʊ/"],["assist","hỗ trợ","/əˈsɪst/"],["position","vị trí","/pəˈzɪʃ.ən/"],["firm","vững chắc","/fɝːm/"],["pain","cơn đau","/peɪn/"],["objection","sự phản đối","/əbˈdʒek.ʃən/"],["paperwork","giấy tờ","/ˈpeɪ.pɚ.wɝːk/"],["autonomous","tự chủ","/ɔːˈtɑː.nə.məs/"],["remotely","từ xa","/rɪˈmoʊt.li/"],["operate","vận hành","/ˈɑː.pə.reɪt/"],["maintain","duy trì","/meɪnˈteɪn/"],["administer","thực thi","/ədˈmɪn.ɪ.stɚ/"],["compliance","sự tuân thủ","/kəmˈplaɪ.əns/"],["primarily","chủ yếu","/praɪˈmer.ə.li/"],["exceed","vượt quá","/ɪkˈsiːd/"],["standard","tiêu chuẩn","/ˈstæn.dɚd/"],["responsibility","trách nhiệm","/rɪˌspɑːn.səˈbɪl.ə.t̬i/"],["respond","phản hồi","/rɪˈspɑːnd/"],["control","kiểm soát","/kənˈtroʊl/"],["allow","cho phép","/əˈlaʊ/"],["clinical","lâm sàng","/ˈklɪn.ɪ.kəl/"],["alternative","phương án thay thế","/ɔːlˈtɝː.nə.t̬ɪv/"],["bulk","số lượng lớn","/bʌlk/"],["officially","chính thức","/əˈfɪʃ.ə.li/"]],
+"LC09":[["shade","che bóng, làm râm","/ʃeɪd/"],["bin","thùng, thùng rác","/bɪn/"],["frame","khung, khung ảnh","/freɪm/"],["dentist","nha sĩ","/ˈden.tɪst/"],["groceries","hàng tạp hóa","/ˈɡroʊ.sɚ.iz/"],["select","chọn, tuyển chọn","/sɪˈlekt/"],["payroll","bảng lương","/ˈpeɪ.roʊl/"],["damaged","bị hư hại","/ˈdæm.ɪdʒd/"],["purchase","mua","/ˈpɝː.tʃəs/"],["pass","thẻ ra vào, vé","/pæs/"],["athletic","thuộc thể thao","/æθˈlet.ɪk/"],["question","chất vấn","/ˈkwes.tʃən/"],["treatment","điều trị","/ˈtriːt.mənt/"],["personalized","cá nhân hóa","/ˈpɝː.sən.ə.laɪzd/"],["nutrition","dinh dưỡng","/nuːˈtrɪʃ.ən/"],["previously","trước đây","/ˈpriː.vi.əs.li/"],["sanitize","khử trùng","/ˈsæn.ə.taɪz/"],["sourcing","thu mua, cung ứng","/ˈsɔːr.sɪŋ/"],["consideration","sự cân nhắc","/kənˌsɪd.əˈreɪ.ʃən/"],["cleanliness","sự sạch sẽ","/ˈklen.li.nəs/"],["attendance","sự có mặt","/əˈten.dəns/"],["attractive","hấp dẫn","/əˈtræk.tɪv/"],["inadequate","không đầy đủ","/ɪnˈæd.ɪ.kwət/"],["reassign","phân công lại","/ˌriː.əˈsaɪn/"],["publish","xuất bản","/ˈpʌb.lɪʃ/"],["retire","nghỉ hưu","/rɪˈtaɪr/"],["opening","vị trí trống","/ˈoʊ.pə.nɪŋ/"],["intensive","chuyên sâu","/ɪnˈten.sɪv/"],["encouragement","sự khích lệ","/ɪnˈkɝː.ɪdʒ.mənt/"],["praise","khen ngợi","/preɪz/"],["decision","quyết định","/dɪˈsɪʒ.ən/"],["intrigued","rất tò mò","/ɪnˈtriːɡd/"],["shred","xé nhỏ","/ʃred/"],["discarded","bị vứt bỏ","/dɪˈskɑːr.dɪd/"],["watery","loãng","/ˈwɑː.t̬ɚ.i/"],["mixture","hỗn hợp","/ˈmɪks.tʃɚ/"],["unnecessary","không cần thiết","/ʌnˈnes.ə.ser.i/"],["leftover","phần còn lại","/ˈlef.toʊ.vɚ/"],["eventually","cuối cùng","/ɪˈven.tʃu.ə.li/"],["decrease","giảm","/dɪˈkriːs/"],["morale","tinh thần, sĩ khí","/məˈræl/"],["acquire","thu được","/əˈkwaɪr/"],["adopt","áp dụng","/əˈdɑːpt/"],["confident","tự tin","/ˈkɑːn.fɪ.dənt/"],["presence","sự hiện diện","/ˈprez.əns/"],["spokesperson","người phát ngôn","/ˈspoʊksˌpɝː.sən/"],["limited","hạn chế","/ˈlɪm.ɪ.t̬ɪd/"],["availability","tính sẵn có","/əˌveɪ.ləˈbɪl.ə.t̬i/"],["relevant","liên quan","/ˈrel.ə.vənt/"],["retrieve","lấy lại","/rɪˈtriːv/"],["traditional","truyền thống","/trəˈdɪʃ.ə.nəl/"],["unusual","bất thường","/ʌnˈjuː.ʒu.əl/"],["contemporary","đương đại","/kənˈtem.pə.rer.i/"],["inspiration","nguồn cảm hứng","/ˌɪn.spəˈreɪ.ʃən/"],["combine","kết hợp","/kəmˈbaɪn/"],["recipe","công thức","/ˈres.ə.pi/"],["intend","có ý định","/ɪnˈtend/"],["measure","đo lường","/ˈmeʒ.ɚ/"],["method","phương pháp","/ˈmeθ.əd/"],["sustainable","bền vững","/səˈsteɪ.nə.bəl/"],["ongoing","đang diễn ra","/ˈɑːnˌɡoʊ.ɪŋ/"],["admission","vé vào cửa","/ədˈmɪʃ.ən/"],["sturdy","chắc chắn","/ˈstɝː.di/"],["promotion","khuyến mãi","/prəˈmoʊ.ʃən/"],["refer","giới thiệu","/rɪˈfɝː/"],["obtain","đạt được","/əbˈteɪn/"],["belongings","đồ đạc cá nhân","/bɪˈlɔːŋ.ɪŋz/"],["exclusive","độc quyền","/ɪkˈskluː.sɪv/"],["register","quầy thu ngân","/ˈredʒ.ɪ.stɚ/"],["enrollment","sự ghi danh","/ɪnˈroʊl.mənt/"],["form","mẫu đơn","/fɔːrm/"],["exercise","bài tập","/ˈek.sɚ.saɪz/"],["installation","lắp đặt","/ˌɪn.stəˈleɪ.ʃən/"],["lane","làn đường","/leɪn/"],["publication","ấn phẩm","/ˌpʌb.lɪˈkeɪ.ʃən/"],["immediate","ngay lập tức","/ɪˈmiː.di.ət/"],["comprehensive","toàn diện","/ˌkɑːm.prɪˈhen.sɪv/"],["handbook","sổ tay","/ˈhænd.bʊk/"],["procedure","quy trình","/prəˈsiː.dʒɚ/"],["pursue","theo đuổi","/pɚˈsuː/"]],
+"LC10":[["bucket","xô, thùng","/ˈbʌk.ɪt/"],["stroll","dạo bộ","/stroʊl/"],["hand","đưa, trao","/hænd/"],["tow","kéo, lai dắt","/toʊ/"],["dock","neo đậu","/dɑːk/"],["shore","bờ biển","/ʃɔːr/"],["downtown","khu trung tâm","/ˌdaʊnˈtaʊn/"],["cuisine","ẩm thực","/kwɪˈziːn/"],["lightweight","nhẹ","/ˈlaɪt.weɪt/"],["sales","doanh số","/seɪlz/"],["edit","chỉnh sửa","/ˈed.ɪt/"],["advanced","tiên tiến","/ədˈvænst/"],["result","kết quả","/rɪˈzʌlt/"],["pharmacy","nhà thuốc","/ˈfɑːr.mə.si/"],["keynote speech","bài phát biểu chủ đề","/ˈkiː.noʊt spiːtʃ/"],["inspiring","truyền cảm hứng","/ɪnˈspaɪə.rɪŋ/"],["technical","kỹ thuật","/ˈtek.nɪ.kəl/"],["bookkeeping","kế toán sổ sách","/ˈbʊkˌkiː.pɪŋ/"],["luncheon","bữa trưa trang trọng","/ˈlʌn.tʃən/"],["indoors","trong nhà","/ˌɪnˈdɔːrz/"],["outdoors","ngoài trời","/ˌaʊtˈdɔːrz/"],["retail","bán lẻ","/ˈriː.teɪl/"],["private","cá nhân","/ˈpraɪ.vət/"],["craft","đồ thủ công","/kræft/"],["fade","phai mờ","/feɪd/"],["custom","theo yêu cầu","/ˈkʌs.təm/"],["accidentally","vô tình","/ˌæk.sɪˈden.təl.i/"],["boarding pass","thẻ lên máy bay","/ˈbɔːr.dɪŋ pæs/"],["locate","xác định vị trí","/loʊˈkeɪt/"],["describe","miêu tả","/dɪˈskraɪb/"],["benefits","phúc lợi","/ˈben.ə.fɪts/"],["walkway","lối đi","/ˈwɔːk.weɪ/"],["durability","độ bền","/ˌdʊr.əˈbɪl.ə.ti/"],["anticipate","dự đoán","/ænˈtɪs.ɪ.peɪt/"],["negotiation","đàm phán","/nɪˌɡoʊ.ʃiˈeɪ.ʃən/"],["passenger","hành khách","/ˈpæs.ɪn.dʒɚ/"],["bypass","đường vòng","/ˈbaɪ.pæs/"],["correction","sự sửa chữa","/kəˈrek.ʃən/"],["alternate","thay thế","/ˈɔːl.tɚ.nət/"],["cause","gây ra","/kɔːz/"],["attendant","nhân viên phục vụ","/əˈten.dənt/"],["sterile","vô trùng","/ˈster.aɪl/"],["separate","tách biệt","/ˈsep.ɚ.ət/"],["radius","bán kính","/ˈreɪ.di.əs/"],["proceeds","tiền thu được","/ˈproʊ.siːdz/"],["go toward","được dùng cho","/ɡoʊ təˈwɔːrd/"],["raffle","rút thăm trúng thưởng","/ˈræf.əl/"],["donation","khoản quyên góp","/doʊˈneɪ.ʃən/"],["drawing","buổi bốc thăm","/ˈdrɔː.ɪŋ/"],["getaway","kỳ nghỉ ngắn","/ˈɡet.ə.weɪ/"],["arrangement","sự sắp xếp","/əˈreɪndʒ.mənt/"],["observe","tổ chức, kỷ niệm","/əbˈzɝːv/"],["mark","đánh dấu, kỷ niệm","/mɑːrk/"],["completion","sự hoàn thành","/kəmˈpliː.ʃən/"],["decorative","trang trí","/ˈdek.ə.rə.tɪv/"],["harvest","thu hoạch","/ˈhɑːr.vɪst/"],["feed","thức ăn","/fiːd/"],["hands-on","thực hành trực tiếp","/ˌhændzˈɑːn/"],["grain","ngũ cốc","/ɡreɪn/"],["enable","cho phép","/ɪˈneɪ.bəl/"],["direct","hướng dẫn","/dɪˈrekt/"],["factor","yếu tố","/ˈfæk.tɚ/"],["distance","khoảng cách","/ˈdɪs.təns/"],["identity","danh tính","/aɪˈden.tə.ti/"],["status","tình trạng","/ˈsteɪ.təs/"],["takeoff","cất cánh","/ˈteɪk.ɔːf/"],["fasten","cố định","/ˈfæs.ən/"],["overhead","ở phía trên","/ˈoʊ.vɚ.hed/"],["compartment","khoang chứa","/kəmˈpɑːrt.mənt/"],["virtually","hầu như","/ˈvɝː.tʃu.ə.li/"],["fulfill","hoàn thành","/fʊlˈfɪl/"],["assure","đảm bảo","/əˈʃʊr/"],["remain","vẫn còn","/rɪˈmeɪn/"],["showcase","trưng bày","/ˈʃoʊ.keɪs/"],["talented","có tài","/ˈtæl.ən.tɪd/"],["enter","tham gia","/ˈen.tɚ/"],["trend","xu hướng","/trend/"],["informal","không trang trọng","/ɪnˈfɔːr.məl/"],["inappropriate","không phù hợp","/ˌɪn.əˈproʊ.pri.ət/"],["recipient","người nhận","/rɪˈsɪp.i.ənt/"]],
+"RC01":[["take place","diễn ra","/teɪk pleɪs/"],["attendee","người tham dự","/ˌætənˈdiː/"],["antique","đồ cổ","/ænˈtiːk/"],["organization","tổ chức","/ˌɔːrɡənaɪˈzeɪʃən/"],["suspicious","đáng ngờ","/səˈspɪʃəs/"],["vary","thay đổi, đa dạng","/ˈveri/"],["inventory","hàng tồn kho","/ˈɪnvəntɔːri/"],["expand","mở rộng","/ɪkˈspænd/"],["solicit","yêu cầu, kêu gọi","/səˈlɪsɪt/"],["intend","dự định","/ɪnˈtend/"],["prevent","ngăn chặn","/prɪˈvent/"],["aim","nhắm tới, mục tiêu","/eɪm/"],["qualified","có đủ năng lực","/ˈkwɑːlɪfaɪd/"],["resident","cư dân","/ˈrezɪdənt/"],["agreement","thỏa thuận","/əˈɡriːmənt/"],["opposition","sự phản đối","/ˌɑːpəˈzɪʃən/"],["extensive","rộng, bao quát","/ɪkˈstensɪv/"],["guarantee","bảo đảm","/ˌɡærənˈtiː/"],["supplier","nhà cung cấp","/səˈplaɪər/"],["landscaping","việc làm cảnh quan","/ˈlændskeɪpɪŋ/"],["suggestion","đề xuất","/səˈdʒestʃən/"],["expertise","chuyên môn","/ˌekspɜːrˈtiːz/"],["competitor","đối thủ cạnh tranh","/kəmˈpetɪtər/"],["anniversary","kỷ niệm","/ˌænɪˈvɜːrsəri/"],["dedication","sự cống hiến","/ˌdedɪˈkeɪʃən/"],["loyalty","lòng trung thành","/ˈlɔɪəlti/"],["contribute","đóng góp","/kənˈtrɪbjuːt/"],["gratitude","lòng biết ơn","/ˈɡrætɪtuːd/"],["refine","tinh chỉnh","/rɪˈfaɪn/"],["spacious","rộng rãi","/ˈspeɪʃəs/"],["go through","xem xét kỹ","/ɡoʊ θruː/"],["various","đa dạng","/ˈveriəs/"],["secure","an toàn, chắc chắn","/sɪˈkjʊr/"],["remove","loại bỏ","/rɪˈmuːv/"],["previous","trước đó","/ˈpriːviəs/"],["cooperation","sự hợp tác","/koʊˌɑːpəˈreɪʃən/"],["upcoming","sắp tới","/ˈʌpkʌmɪŋ/"],["charge","tính phí","/tʃɑːrdʒ/"],["assign","phân công","/əˈsaɪn/"],["administrator","quản trị viên","/ədˈmɪnɪstreɪtər/"],["new hire","nhân viên mới","/nuː haɪr/"],["promote","thúc đẩy, quảng bá","/prəˈmoʊt/"],["advertise","quảng cáo","/ˈædvərtaɪz/"],["coordinator","người điều phối","/koʊˈɔːrdɪneɪtər/"],["telescope","kính thiên văn","/ˈtelɪskoʊp/"],["revise","sửa đổi","/rɪˈvaɪz/"],["representative","đại diện","/ˌreprɪˈzentətɪv/"],["inquiry","sự hỏi thông tin","/ˈɪnkwəri/"],["general","chung, tổng quát","/ˈdʒenərəl/"],["release","phát hành","/rɪˈliːs/"],["indicate","chỉ ra","/ˈɪndɪkeɪt/"],["retain","giữ lại","/rɪˈteɪn/"],["flavour","hương vị","/ˈfleɪvər/"],["sacrifice","hy sinh","/ˈsækrɪfaɪs/"],["obtain","đạt được","/əbˈteɪn/"],["merger","sự sáp nhập","/ˈmɜːrdʒər/"],["nutritious","bổ dưỡng","/nuˈtrɪʃəs/"],["individual","cá nhân","/ˌɪndɪˈvɪdʒuəl/"],["opportunity","cơ hội","/ˌɑːpərˈtuːnəti/"],["substitute","thay thế","/ˈsʌbstɪtuːt/"],["critical","then chốt, phê phán","/ˈkrɪtɪkəl/"],["colleague","đồng nghiệp","/ˈkɑːliːɡ/"],["courtesy","sự lịch sự","/ˈkɜːrtəsi/"],["get the word out","lan truyền thông tin","/ɡet ðə wɜːrd aʊt/"],["install","cài đặt","/ɪnˈstɔːl/"],["significant","đáng kể","/sɪɡˈnɪfɪkənt/"],["estimate","ước tính","/ˈestɪmeɪt/"],["liaison","người liên lạc","/liˈeɪzɑːn/"],["successive","liên tiếp","/səkˈsesɪv/"],["expert","chuyên gia","/ˈekspɜːrt/"],["diagnose","chẩn đoán","/ˈdaɪəɡnoʊz/"],["replace","thay thế","/rɪˈpleɪs/"],["resemble","giống với","/rɪˈzembəl/"],["approve","phê duyệt","/əˈpruːv/"],["inspection","kiểm tra","/ɪnˈspekʃən/"],["proactive","chủ động","/proʊˈæktɪv/"],["procedure","quy trình","/prəˈsiːdʒər/"],["compete","cạnh tranh","/kəmˈpiːt/"],["instrumental","then chốt","/ˌɪnstrəˈmentəl/"],["combine","kết hợp","/kəmˈbaɪn/"]],
+"RC02":[["reliability","độ tin cậy","/rɪˌlaɪəˈbɪləti/"],["reimbursement","hoàn tiền, bồi hoàn","/ˌriːɪmˈbɜːrsmənt/"],["accept","chấp nhận","/əkˈsept/"],["candidate","ứng viên","/ˈkændɪdeɪt/"],["master","thông thạo, làm chủ","/ˈmæstər/"],["power failure","mất điện","/ˈpaʊər ˌfeɪljər/"],["property","tài sản, bất động sản","/ˈprɑːpərti/"],["strategy","chiến lược","/ˈstrætədʒi/"],["name","bổ nhiệm","/neɪm/"],["warranty","bảo hành","/ˈwɔːrənti/"],["workplace","nơi làm việc","/ˈwɜːrkpleɪs/"],["postpone","hoãn lại","/poʊstˈpoʊn/"],["struggle","nỗ lực, vật lộn","/ˈstrʌɡəl/"],["ingredient","thành phần","/ɪnˈɡriːdiənt/"],["savory","mặn, đậm đà","/ˈseɪvəri/"],["eager","tha thiết, háo hức","/ˈiːɡər/"],["artificial","nhân tạo","/ˌɑːrtɪˈfɪʃəl/"],["substance","chất, vật chất","/ˈsʌbstəns/"],["handy","tiện lợi","/ˈhændi/"],["effective","hiệu quả","/ɪˈfektɪv/"],["sustainable","bền vững","/səˈsteɪnəbəl/"],["address","giải quyết","/əˈdres/"],["porous","xốp, thấm nước","/ˈpɔːrəs/"],["subscription","sự đăng ký","/səbˈskrɪpʃən/"],["access","truy cập, sử dụng","/ˈækses/"],["valid","hợp lệ","/ˈvælɪd/"],["expire","hết hạn","/ɪkˈspaɪər/"],["activate","kích hoạt","/ˈæktɪveɪt/"],["distribute","phân phối","/dɪˈstrɪbjuːt/"],["feature","có đặc điểm, bao gồm","/ˈfiːtʃər/"],["reveal","tiết lộ","/rɪˈviːl/"],["extension","số máy lẻ","/ɪkˈstenʃən/"],["complaint","lời phàn nàn","/kəmˈpleɪnt/"],["issue","cấp, phát hành","/ˈɪʃuː/"],["maintenance","bảo trì","/ˈmeɪntənəns/"],["summarize","tóm tắt","/ˈsʌməraɪz/"],["notify","thông báo","/ˈnoʊtɪfaɪ/"],["requirement","yêu cầu","/rɪˈkwaɪərmənt/"],["freight","hàng hóa vận chuyển","/freɪt/"],["vehicle","phương tiện","/ˈviːɪkəl/"],["transport","vận chuyển","/ˈtrænspɔːrt/"],["nationwide","trên toàn quốc","/ˈneɪʃənwaɪd/"],["executive","quản lý cấp cao","/ɪɡˈzekjətɪv/"],["commercial","thuộc thương mại","/kəˈmɜːrʃəl/"],["demand","nhu cầu","/dɪˈmænd/"],["specialty","chuyên môn","/ˈspeʃəlti/"],["convert","chuyển đổi","/kənˈvɜːrt/"],["virtual","ảo","/ˈvɜːrtʃuəl/"],["visualization","sự trực quan hóa","/ˌvɪʒuələˈzeɪʃən/"],["suggest","đề xuất","/səˈdʒest/"],["curate","tuyển chọn","/kjʊˈreɪt/"],["highlight","làm nổi bật","/ˈhaɪlaɪt/"],["process","xử lý","/ˈprɑːses/"],["sleek","bóng mượt","/sliːk/"],["stabilization","sự ổn định","/ˌsteɪbəlaɪˈzeɪʃən/"],["rough","thô, gồ ghề","/rʌf/"],["surface","bề mặt","/ˈsɜːrfɪs/"],["discontinue","ngừng lại","/ˌdɪskənˈtɪnjuː/"],["instruction","chỉ dẫn","/ɪnˈstrʌkʃən/"],["residence","nơi cư trú","/ˈrezɪdəns/"],["complimentary","miễn phí","/ˌkɑːmplɪˈmentəri/"],["accommodate","điều chỉnh cho phù hợp","/əˈkɑːmədeɪt/"],["catch up","theo kịp","/kætʃ ʌp/"],["customized","tùy chỉnh","/ˈkʌstəmaɪzd/"],["express","nhanh, hỏa tốc","/ɪkˈspres/"],["preserve","bảo tồn","/prɪˈzɜːrv/"],["auction","đấu giá","/ˈɔːkʃən/"],["donate","quyên góp","/ˈdoʊneɪt/"],["operation","hoạt động, vận hành","/ˌɑːpəˈreɪʃən/"],["thrilled","vô cùng phấn khích","/θrɪld/"],["in advance","trước","/ɪn ədˈvæns/"],["indeed","thật sự","/ɪnˈdiːd/"],["typically","thông thường","/ˈtɪpɪkli/"],["smudge","vết bẩn","/smʌdʒ/"],["found","thành lập","/faʊnd/"],["emphasize","nhấn mạnh","/ˈemfəsaɪz/"],["immediately","ngay lập tức","/ɪˈmiːdiətli/"],["average","trung bình","/ˈævərɪdʒ/"],["navigate","định hướng","/ˈnævɪɡeɪt/"],["ultimately","cuối cùng","/ˈʌltɪmətli/"]],
+"RC03":[["youth","tuổi trẻ","/juːθ/"],["conduct","thực hiện","/kənˈdʌkt/"],["regular","đều đặn","/ˈreɡjələr/"],["a majority of","đa số","/ə məˈdʒɔːrɪti əv/"],["represent","đại diện","/ˌreprɪˈzent/"],["measure","biện pháp","/ˈmeʒər/"],["youth","tuổi trẻ","/juːθ/"],["conduct","thực hiện","/kənˈdʌkt/"],["regular","đều đặn","/ˈreɡjələr/"],["a majority of","đa số","/ə məˈdʒɔːrɪti əv/"],["represent","đại diện","/ˌreprɪˈzent/"],["measure","biện pháp","/ˈmeʒər/"],["submit","nộp","/səbˈmɪt/"],["track","theo dõi","/træk/"],["rapidly","nhanh chóng","/ˈræpɪdli/"],["committee","ủy ban","/kəˈmɪti/"],["appendix","phụ lục","/əˈpendɪks/"],["insight","sự thấu hiểu","/ˈɪnsaɪt/"],["investment","đầu tư","/ɪnˈvestmənt/"],["result","kết quả","/rɪˈzʌlt/"],["improve","cải thiện","/ɪmˈpruːv/"],["appoint","bổ nhiệm","/əˈpɔɪnt/"],["simultaneously","đồng thời","/ˌsɪməlˈteɪniəsli/"],["revenue","doanh thu","/ˈrevənuː/"],["undergo","trải qua","/ˌʌndərˈɡoʊ/"],["take advantage of","tận dụng","/teɪk ədˈvæntɪdʒ əv/"],["transaction","giao dịch","/trænˈzækʃən/"],["potential","tiềm năng","/pəˈtenʃəl/"],["attention","sự chú ý","/əˈtenʃən/"],["dynamic","năng động","/daɪˈnæmɪk/"],["valuable","quý giá","/ˈvæljuəbəl/"],["convince","thuyết phục","/kənˈvɪns/"],["audience","khán giả","/ˈɔːdiəns/"],["acquire","đạt được","/əˈkwaɪər/"],["share","cổ phần","/ʃer/"],["strength","điểm mạnh","/streŋθ/"],["quote","trích dẫn","/kwoʊt/"],["infusion","sự bơm vào","/ɪnˈfjuːʒən/"],["refrain","kiềm chế","/rɪˈfreɪn/"],["preference","sự ưa thích","/ˈprefərəns/"],["function","chức năng","/ˈfʌŋkʃən/"],["gathering","buổi tụ họp","/ˈɡæðərɪŋ/"],["innovation","đổi mới","/ˌɪnəˈveɪʃən/"],["shareholder","cổ đông","/ˈʃerˌhoʊldər/"],["productivity","năng suất","/ˌprɑːdʌkˈtɪvɪti/"],["occur","xảy ra","/əˈkɜːr/"],["optimize","tối ưu hóa","/ˈɑːptɪmaɪz/"],["conventional","thông thường","/kənˈvenʃənəl/"],["commuter","người đi làm hằng ngày","/kəˈmjuːtər/"],["relieved","nhẹ nhõm","/rɪˈliːvd/"],["desperate","tuyệt vọng","/ˈdespərət/"],["municipal","thuộc thành phố","/mjuːˈnɪsɪpəl/"],["entrance","lối vào","/ˈentrəns/"],["mural","tranh tường","/ˈmjʊrəl/"],["commission","ủy quyền","/kəˈmɪʃən/"],["approximately","xấp xỉ","/əˈprɑːksɪmətli/"],["publicize","công bố","/ˈpʌblɪsaɪz/"],["significance","tầm quan trọng","/sɪɡˈnɪfɪkəns/"],["official","chính thức","/əˈfɪʃəl/"],["mingle","giao lưu","/ˈmɪŋɡəl/"],["invaluable","vô giá","/ɪnˈvæljuəbəl/"],["accurate","chính xác","/ˈækjərət/"],["recruit","tuyển dụng","/rɪˈkruːt/"],["celebrity","người nổi tiếng","/səˈlebrɪti/"],["cater","cung cấp suất ăn","/ˈkeɪtər/"],["equipment","thiết bị","/ɪˈkwɪpmənt/"],["distributor","nhà phân phối","/dɪˈstrɪbjətər/"],["component","thành phần","/kəmˈpoʊnənt/"],["facility","cơ sở vật chất","/fəˈsɪlɪti/"],["assembly","lắp ráp","/əˈsembli/"],["launch","ra mắt","/lɔːntʃ/"],["financial","tài chính","/faɪˈnænʃəl/"],["oversee","giám sát","/ˌoʊvərˈsiː/"],["permanently","vĩnh viễn","/ˈpɜːrmənəntli/"],["relocate","di dời","/ˌriːˈloʊkeɪt/"],["appreciate","đánh giá cao","/əˈpriːʃieɪt/"],["perspective","góc nhìn","/pərˈspektɪv/"],["intrigue","kích thích tò mò","/ɪnˈtriːɡ/"],["government","chính phủ","/ˈɡʌvərnmənt/"],["collaborate","hợp tác","/kəˈlæbəreɪt/"],["commensurate","tương xứng","/kəˈmenʃərət/"],["comply with","tuân thủ","/kəmˈplaɪ wɪð/"],["essential","cần thiết","/ɪˈsenʃəl/"],["relevant","liên quan","/ˈreləvənt/"],["formal","trang trọng","/ˈfɔːrməl/"],["remote","từ xa","/rɪˈmoʊt/"]],
+"RC04":[["retire","nghỉ hưu","/rɪˈtaɪər/"],["applicant","người nộp đơn, ứng viên","/ˈæplɪkənt/"],["contract","hợp đồng","/ˈkɑːntrækt/"],["liquid","chất lỏng","/ˈlɪkwɪd/"],["praise","khen ngợi","/preɪz/"],["aesthetic","thuộc thẩm mỹ","/iːsˈθetɪk/"],["maintain","duy trì","/meɪnˈteɪn/"],["confidentiality","tính bảo mật","/ˌkɑːnfɪˌdenʃiˈæləti/"],["architecture","kiến trúc","/ˈɑːrkɪtektʃər/"],["thermostat","bộ điều nhiệt","/ˈθɜːrməstæt/"],["reflect","phản ánh","/rɪˈflekt/"],["retreat","rút lui","/rɪˈtriːt/"],["in celebration of","nhân dịp kỷ niệm","/ɪn ˌselɪˈbreɪʃən əv/"],["outline","phác thảo","/ˈaʊtlaɪn/"],["procurement","hoạt động mua sắm","/prəˈkjʊrmənt/"],["pediatric","thuộc nhi khoa","/ˌpiːdiˈætrɪk/"],["accurately","chính xác","/ˈækjərətli/"],["authentic","xác thực","/ɔːˈθentɪk/"],["cuisine","ẩm thực","/kwɪˈziːn/"],["occupy","chiếm giữ","/ˈɑːkjupaɪ/"],["enthusiasm","sự nhiệt tình","/ɪnˈθuːziæzəm/"],["validate","xác nhận","/ˈvælɪdeɪt/"],["at no charge","miễn phí","/æt noʊ tʃɑːrdʒ/"],["memoir","hồi ký","/ˈmemoʊɑːr/"],["in person","trực tiếp","/ɪn ˈpɜːrsən/"],["specialize in","chuyên về","/ˈspeʃəlaɪz ɪn/"],["bold","táo bạo","/boʊld/"],["reciprocate","đáp lại","/rɪˈsɪprəkeɪt/"],["competitive","cạnh tranh","/kəmˈpetɪtɪv/"],["knowledge","kiến thức","/ˈnɑːlɪdʒ/"],["regulation","quy định","/ˌreɡjuˈleɪʃən/"],["fluency","sự trôi chảy","/ˈfluːənsi/"],["satellite","vệ tinh","/ˈsætəlaɪt/"],["grant","cấp, tài trợ","/ɡrænt/"],["calculate","tính toán","/ˈkælkjuleɪt/"],["snowpack","lớp tuyết tích tụ","/ˈsnoʊpæk/"],["prototype","mẫu thử","/ˈproʊtətaɪp/"],["fluctuation","sự biến động","/ˌflʌktʃuˈeɪʃən/"],["enhance","nâng cao","/ɪnˈhæns/"],["domestic","trong nước","/dəˈmestɪk/"],["prestigious","danh giá","/preˈstɪdʒəs/"],["commitment","sự cam kết","/kəˈmɪtmənt/"],["tremendous","rất lớn","/trɪˈmendəs/"],["headquarter","trụ sở chính","/ˈhedˌkwɔːrtər/"],["facilitate","tạo điều kiện","/fəˈsɪlɪteɪt/"],["ergonomic","thuộc công thái học","/ˌɜːrɡəˈnɑːmɪk/"],["frequently","thường xuyên","/ˈfriːkwəntli/"],["initiate","khởi xướng","/ɪˈnɪʃieɪt/"],["appearance","diện mạo","/əˈpɪrəns/"],["enclose","đính kèm","/ɪnˈkloʊz/"],["commence","bắt đầu","/kəˈmens/"],["elaborate","công phu","/ɪˈlæbərət/"],["insightful","sâu sắc","/ˈɪnsaɪtfəl/"],["biography","tiểu sử","/baɪˈɑːɡrəfi/"],["admire","ngưỡng mộ","/ədˈmaɪər/"],["backdrop","phông nền","/ˈbækdrɑːp/"],["refurbish","tân trang","/rɪˈfɜːrbɪʃ/"],["prompt","nhanh chóng","/prɑːmpt/"],["engaging","hấp dẫn","/ɪnˈɡeɪdʒɪŋ/"],["functionality","tính năng","/ˌfʌŋkʃəˈnæləti/"],["spectacular","ngoạn mục","/spekˈtækjələr/"],["secluded","hẻo lánh","/sɪˈkluːdɪd/"],["enchanted","đầy mê hoặc","/ɪnˈtʃæntɪd/"],["retire","nghỉ hưu","/rɪˈtaɪər/"],["applicant","người nộp đơn, ứng viên","/ˈæplɪkənt/"],["contract","hợp đồng","/ˈkɑːntrækt/"],["liquid","chất lỏng","/ˈlɪkwɪd/"],["praise","khen ngợi","/preɪz/"],["aesthetic","thuộc thẩm mỹ","/iːsˈθetɪk/"],["maintain","duy trì","/meɪnˈteɪn/"],["confidentiality","tính bảo mật","/ˌkɑːnfɪˌdenʃiˈæləti/"],["architecture","kiến trúc","/ˈɑːrkɪtektʃər/"],["thermostat","bộ điều nhiệt","/ˈθɜːrməstæt/"],["reflect","phản ánh","/rɪˈflekt/"],["retreat","rút lui","/rɪˈtriːt/"],["in celebration of","nhân dịp kỷ niệm","/ɪn ˌselɪˈbreɪʃən əv/"],["outline","phác thảo","/ˈaʊtlaɪn/"],["procurement","hoạt động mua sắm","/prəˈkjʊrmənt/"],["pediatric","thuộc nhi khoa","/ˌpiːdiˈætrɪk/"],["accurately","chính xác","/ˈækjərətli/"],["authentic","xác thực","/ɔːˈθentɪk/"],["cuisine","ẩm thực","/kwɪˈziːn/"],["occupy","chiếm giữ","/ˈɑːkjupaɪ/"],["eclectic","đa phong cách","/ɪˈklektɪk/"],["audiovisual","nghe nhìn","/ˌɔːdioʊˈvɪʒuəl/"],["durability","độ bền","/ˌdʊrəˈbɪləti/"],["versatile","đa năng","/ˈvɜːrsətaɪl/"],["persist","kiên trì","/pərˈsɪst/"],["commissioner","ủy viên","/kəˈmɪʃənər/"],["predecessor","người tiền nhiệm","/ˈpredəsesər/"],["step down","từ chức","/step daʊn/"],["suspension","sự đình chỉ","/səˈspenʃən/"],["inaugural","khai mạc","/ɪˈnɔːɡjərəl/"],["proceeds","tiền thu được","/ˈproʊsiːdz/"],["submission","bài nộp","/səbˈmɪʃən/"],["administration","bộ máy quản lý","/ədˌmɪnɪˈstreɪʃən/"],["excel","xuất sắc","/ɪkˈsel/"],["aspect","khía cạnh","/ˈæspekt/"],["verify","xác minh","/ˈverɪfaɪ/"],["convenient","thuận tiện","/kənˈviːniənt/"]],
+"RC05":[["accountant","kế toán","/əˈkaʊntənt/"],["agenda","chương trình nghị sự","/əˈdʒendə/"],["sudden","đột ngột","/ˈsʌdən/"],["proofread","đọc và sửa lỗi","/ˈpruːfriːd/"],["experiment","thí nghiệm","/ɪkˈsperɪmənt/"],["initial","ban đầu","/ɪˈnɪʃəl/"],["sealant","chất bịt kín","/ˈsiːlənt/"],["refined","tinh chế","/rɪˈfaɪnd/"],["soundproof","cách âm","/ˈsaʊndpruːf/"],["entrepreneur","doanh nhân","/ˌɑːntrəprəˈnɜːr/"],["tenure","nhiệm kỳ","/ˈtenjər/"],["achievement","thành tựu","/əˈtʃiːvmənt/"],["forthcoming","sắp tới","/ˈfɔːrθˌkʌmɪŋ/"],["consistently","một cách nhất quán","/kənˈsɪstəntli/"],["implement","thực hiện","/ˈɪmplɪment/"],["accordingly","theo đó","/əˈkɔːrdɪŋli/"],["align","căn chỉnh","/əˈlaɪn/"],["tardiness","sự đi trễ","/ˈtɑːrdɪnəs/"],["on behalf of","đại diện cho","/ɑːn bɪˈhæf əv/"],["physiotherapy","vật lý trị liệu","/ˌfɪzioʊˈθerəpi/"],["inviting","hấp dẫn","/ɪnˈvaɪtɪŋ/"],["objective","mục tiêu","/əbˈdʒektɪv/"],["resource","nguồn lực","/ˈriːsɔːrs/"],["informative","bổ ích","/ɪnˈfɔːrmətɪv/"],["previously","trước đây","/ˈpriːviəsli/"],["editorial","biên tập","/ˌedɪˈtɔːriəl/"],["prime","tốt nhất","/praɪm/"],["spread","lan truyền","/spred/"],["overall","tổng thể","/ˈoʊvərɔːl/"],["determine","xác định","/dɪˈtɜːrmɪn/"],["avoid","tránh","/əˈvɔɪd/"],["sanctuary","nơi trú ẩn","/ˈsæŋktʃueri/"],["hectic","bận rộn","/ˈhektɪk/"],["bustle","sự nhộn nhịp","/ˈbʌsəl/"],["excursion","chuyến đi chơi","/ɪkˈskɜːrʒən/"],["cover letter","thư xin việc","/ˈkʌvər ˌletər/"],["shortage","sự thiếu hụt","/ˈʃɔːrtɪdʒ/"],["extract","chiết xuất","/ˈekstrækt/"],["favorable","thuận lợi","/ˈfeɪvərəbəl/"],["crash","hỏng, sập","/kræʃ/"],["compatible","tương thích","/kəmˈpætəbəl/"],["thrive","phát triển mạnh","/θraɪv/"],["figure out","tìm ra","/ˈfɪɡjər aʊt/"],["asset","tài sản","/ˈæset/"],["supportive","hỗ trợ","/səˈpɔːrtɪv/"],["presence","sự hiện diện","/ˈprezəns/"],["persevere","kiên trì","/ˌpɜːrsɪˈvɪr/"],["explore","khám phá","/ɪkˈsplɔːr/"],["primarily","chủ yếu","/praɪˈmerəli/"],["breach","vi phạm","/briːtʃ/"],["first aid","sơ cứu","/ˌfɜːrst ˈeɪd/"],["specific","cụ thể","/spəˈsɪfɪk/"],["administrative","hành chính","/ədˈmɪnɪstreɪtɪv/"],["possess","sở hữu","/pəˈzes/"],["subordinate","cấp dưới","/səˈbɔːrdɪnət/"],["crucially","mang tính quyết định","/ˈkruːʃəli/"],["proficiency","trình độ thành thạo","/prəˈfɪʃənsi/"],["expenditure","chi phí","/ɪkˈspendɪtʃər/"],["statistical","thuộc thống kê","/stəˈtɪstɪkəl/"],["industrial","công nghiệp","/ɪnˈdʌstriəl/"],["description","mô tả","/dɪˈskrɪpʃən/"],["dependent","phụ thuộc","/dɪˈpendənt/"],["in stock","còn hàng","/ɪn stɑːk/"],["unfamiliar","không quen thuộc","/ˌʌnfəˈmɪliər/"],["questionnaire","bảng câu hỏi","/ˌkwestʃəˈner/"],["introductory","mở đầu","/ˌɪntrəˈdʌktəri/"],["subsequent","tiếp theo","/ˈsʌbsɪkwənt/"],["waive","miễn","/weɪv/"],["prospective","tiềm năng","/prəˈspektɪv/"],["confidential","bí mật","/ˌkɑːnfɪˈdenʃəl/"],["certified","được chứng nhận","/ˈsɜːrtɪfaɪd/"],["withdraw","rút","/wɪðˈdrɔː/"],["owed","nợ","/oʊd/"],["participant","người tham gia","/pɑːrˈtɪsɪpənt/"],["steady","ổn định","/ˈstedi/"],["acceptable","chấp nhận được","/əkˈseptəbəl/"],["capacity","sức chứa","/kəˈpæsəti/"],["authorize","ủy quyền","/ˈɔːθəraɪz/"],["faulty","lỗi","/ˈfɔːlti/"],["personnel","nhân sự","/ˌpɜːrsəˈnel/"]],
+"RC06":[["composer","nhà soạn nhạc","/kəmˈpoʊzər/"],["politeness","sự lịch sự","/pəˈlaɪtnəs/"],["practical","thực tế, thực dụng","/ˈpræktɪkəl/"],["workstation","trạm làm việc","/ˈwɜːrkˌsteɪʃən/"],["latest","mới nhất","/ˈleɪtɪst/"],["quarterly","hàng quý","/ˈkwɔːrtərli/"],["stakeholder","bên liên quan","/ˈsteɪkˌhoʊldər/"],["biographer","nhà viết tiểu sử","/baɪˈɑːɡrəfər/"],["distinctive","đặc trưng, khác biệt","/dɪˈstɪŋktɪv/"],["stationery","văn phòng phẩm","/ˈsteɪʃəneri/"],["insurance","bảo hiểm","/ɪnˈʃʊrəns/"],["associated","liên quan","/əˈsoʊsieɪtɪd/"],["ensure","đảm bảo","/ɪnˈʃʊr/"],["exterior","bên ngoài","/ɪkˈstɪriər/"],["incorporate","kết hợp, bao gồm","/ɪnˈkɔːrpəreɪt/"],["pleasure","niềm vui","/ˈpleʒər/"],["corporate","thuộc doanh nghiệp","/ˈkɔːrpərət/"],["appliance","thiết bị gia dụng","/əˈplaɪəns/"],["innovative","đổi mới","/ˈɪnəveɪtɪv/"],["geographic","thuộc địa lý","/ˌdʒiːəˈɡræfɪk/"],["electronics","điện tử","/ɪˌlekˈtrɑːnɪks/"],["patience","sự kiên nhẫn","/ˈpeɪʃəns/"],["uneven","không đều","/ʌnˈiːvən/"],["pavement","vỉa hè, mặt đường","/ˈpeɪvmənt/"],["hygienist","nhân viên vệ sinh","/ˈhaɪdʒiːnɪst/"],["handle","xử lý","/ˈhændl/"],["benefit","có lợi","/ˈbenɪfɪt/"],["streamline","tinh gọn","/ˈstriːmlaɪn/"],["unusually","bất thường","/ʌnˈjuːʒuəli/"],["moderation","sự điều độ","/ˌmɑːdəˈreɪʃən/"],["regularly","thường xuyên","/ˈreɡjələrli/"],["landscape","cảnh quan","/ˈlændskeɪp/"],["optimal","tối ưu","/ˈɑːptɪməl/"],["reasonable","hợp lý","/ˈriːzənəbəl/"],["pathway","lối đi","/ˈpæθweɪ/"],["rustic","mộc mạc","/ˈrʌstɪk/"],["constitute","cấu thành","/ˈkɑːnstɪtuːt/"],["fulfill","hoàn thành","/fʊlˈfɪl/"],["specification","thông số kỹ thuật","/ˌspesɪfɪˈkeɪʃən/"],["paperwork","giấy tờ","/ˈpeɪpərwɜːrk/"],["security","an ninh","/sɪˈkjʊrɪti/"],["intricate","phức tạp","/ˈɪntrɪkət/"],["unprecedented","chưa từng có","/ʌnˈpresɪdentɪd/"],["tactile","thuộc xúc giác","/ˈtæktaɪl/"],["exploit","tận dụng","/ɪkˈsplɔɪt/"],["layover","quá cảnh","/ˈleɪoʊvər/"],["amenity","tiện ích","/əˈmenɪti/"],["awareness","nhận thức","/əˈwernəs/"],["conserve","bảo tồn, tiết kiệm","/kənˈsɜːrv/"],["fundamental","cơ bản","/ˌfʌndəˈmentl/"],["specified","được chỉ định","/ˈspesɪfaɪd/"],["eliminate","loại bỏ","/ɪˈlɪmɪneɪt/"],["reduction","sự giảm","/rɪˈdʌkʃən/"],["contribution","đóng góp","/ˌkɑːntrɪˈbjuːʃən/"],["alternate","thay thế","/ˈɔːltərnət/"],["confident","tự tin","/ˈkɑːnfɪdənt/"],["incur","gánh chịu","/ɪnˈkɜːr/"],["offset","bù đắp","/ˈɔːfset/"],["placement","sự sắp xếp","/ˈpleɪsmənt/"],["integral","thiết yếu","/ˈɪntɪɡrəl/"],["guidance","sự hướng dẫn","/ˈɡaɪdəns/"],["botanical","thuộc thực vật học","/bəˈtænɪkəl/"],["society","hội, hiệp hội","/səˈsaɪəti/"],["theme","chủ đề","/θiːm/"],["paradise","thiên đường","/ˈpærədaɪs/"],["ambitious","đầy tham vọng","/æmˈbɪʃəs/"],["cultivate","canh tác","/ˈkʌltɪveɪt/"],["privilege","đặc quyền","/ˈprɪvɪlɪdʒ/"],["wildlife","động vật hoang dã","/ˈwaɪldlaɪf/"],["cordially","thân mật","/ˈkɔːrdʒəli/"],["nourish","nuôi dưỡng","/ˈnɜːrɪʃ/"],["deterrence","sự răn đe","/dɪˈterəns/"],["harmful","có hại","/ˈhɑːrmfəl/"],["recreation","giải trí","/ˌrekriˈeɪʃən/"],["athletic","thuộc thể thao","/æθˈletɪk/"],["adequate","đủ","/ˈædɪkwət/"],["suitable","phù hợp","/ˈsuːtəbəl/"],["promptly","ngay lập tức","/ˈprɑːmptli/"],["joint","chung","/dʒɔɪnt/"],["profitable","có lợi nhuận","/ˈprɑːfɪtəbəl/"]],
+"RC07":[["commute","đi làm, đi học hằng ngày","/kəˈmjuːt/"],["understaffed","thiếu nhân sự","/ˌʌn.dɚˈstæft/"],["keep fit","giữ gìn sức khỏe","/kiːp fɪt/"],["completion","sự hoàn thành","/kəmˈpliː.ʃən/"],["concern","sự lo ngại","/kənˈsɝːn/"],["tuition","học phí","/tuːˈɪʃ.ən/"],["enroll in","đăng ký tham gia","/ɪnˈroʊl ɪn/"],["evaluate","đánh giá","/ɪˈvæl.ju.eɪt/"],["milestone","cột mốc","/ˈmaɪl.stoʊn/"],["responsive","phản hồi nhanh","/rɪˈspɑːn.sɪv/"],["chemistry","hóa học","/ˈkem.ɪ.stri/"],["rapid","nhanh chóng","/ˈræp.ɪd/"],["hospitality","dịch vụ hiếu khách","/ˌhɑː.spɪˈtæl.ə.t̬i/"],["payroll","bảng lương","/ˈpeɪ.roʊl/"],["time sheet","bảng chấm công","/ˈtaɪm ʃiːt/"],["container","vật chứa","/kənˈteɪ.nɚ/"],["fancy","thích","/ˈfæn.si/"],["savour","tận hưởng","/ˈseɪ.vɚ/"],["socialise","giao lưu","/ˈsoʊ.ʃə.laɪz/"],["reserve","đặt trước","/rɪˈzɝːv/"],["opening","vị trí trống","/ˈoʊ.pə.nɪŋ/"],["renewal","sự gia hạn","/rɪˈnuː.əl/"],["assume","giả định","/əˈsuːm/"],["tenant","người thuê nhà","/ˈten.ənt/"],["realty","bất động sản","/ˈrɪəl.t̬i/"],["peninsula","bán đảo","/pəˈnɪn.sə.lə/"],["moderately","vừa phải","/ˈmɑː.dɚ.ət.li/"],["scatter","phân tán","/ˈskæt̬.ɚ/"],["inexpensive","rẻ","/ˌɪn.ɪkˈspen.sɪv/"],["flock to","đổ xô đến","/flɑːk tuː/"],["alert","cảnh báo","/əˈlɝːt/"],["electronically","bằng phương tiện điện tử","/ɪˌlekˈtrɑː.nɪ.kəl.i/"],["exclusively","độc quyền","/ɪkˈskluː.sɪv.li/"],["creamery","cửa hàng sữa","/ˈkriː.mɚ.i/"],["physician","bác sĩ","/fɪˈzɪʃ.ən/"],["remind","nhắc nhở","/rɪˈmaɪnd/"],["time off","nghỉ phép","/taɪm ɔːf/"],["adjust","điều chỉnh","/əˈdʒʌst/"],["custodian","người quản lý, lao công","/kʌˈstoʊ.di.ən/"],["testimonial","lời chứng thực","/ˌtes.təˈmoʊ.ni.əl/"],["satisfaction","sự hài lòng","/ˌsæt.ɪsˈfæk.ʃən/"],["detailed","chi tiết","/ˈdiː.teɪld/"],["reputation","danh tiếng","/ˌrep.jəˈteɪ.ʃən/"],["identify","nhận diện","/aɪˈden.tə.faɪ/"],["persuade","thuyết phục","/pɚˈsweɪd/"],["imminent","sắp xảy ra","/ˈɪm.ə.nənt/"],["undoubtedly","chắc chắn","/ʌnˈdaʊ.t̬ɪd.li/"],["visible","có thể nhìn thấy","/ˈvɪz.ə.bəl/"],["collaboration","sự hợp tác","/kəˌlæb.əˈreɪ.ʃən/"],["corporation","tập đoàn","/ˌkɔːr.pɚˈreɪ.ʃən/"],["nonprofit","phi lợi nhuận","/ˌnɑːnˈprɑː.fɪt/"],["participation","sự tham gia","/pɑːrˌtɪs.əˈpeɪ.ʃən/"],["involve","liên quan","/ɪnˈvɑːlv/"],["dedicate","cống hiến","/ˈded.ɪ.keɪt/"],["spearhead","đi đầu","/ˈspɪr.hed/"],["subcompact","xe cỡ nhỏ","/ˌsʌbˈkɑːm.pækt/"],["stunning","ấn tượng mạnh","/ˈstʌn.ɪŋ/"],["abundant","dồi dào","/əˈbʌn.dənt/"],["secondhand","đã qua sử dụng","/ˈsek.ənd.hænd/"],["credential","chứng chỉ","/krəˈden.ʃəl/"],["reliable","đáng tin cậy","/rɪˈlaɪ.ə.bəl/"],["unsightly","khó coi","/ʌnˈsaɪt.li/"],["merchandise","hàng hóa","/ˈmɝː.tʃən.daɪs/"],["possession","sự sở hữu","/pəˈzeʃ.ən/"],["drastically","một cách mạnh mẽ","/ˈdræs.tɪ.kəl.i/"],["informed","có hiểu biết","/ɪnˈfɔːrmd/"],["vast","rộng lớn","/væst/"],["bypass","bỏ qua","/ˈbaɪ.pæs/"],["deboard","xuống (xe/máy bay)","/diːˈbɔːrd/"],["voucher","phiếu mua hàng","/ˈvaʊ.tʃɚ/"],["demonstration","sự trình diễn","/ˌdem.ənˈstreɪ.ʃən/"],["unintentionally","vô ý","/ˌʌn.ɪnˈten.ʃən.əl.i/"],["discard","vứt bỏ","/dɪˈskɑːrd/"],["lightweight","nhẹ","/ˈlaɪt.weɪt/"],["disposable","dùng một lần","/dɪˈspoʊ.zə.bəl/"],["receptacle","vật chứa","/rɪˈsep.tə.kəl/"],["overdue","quá hạn","/ˌoʊ.vɚˈduː/"],["withhold","giữ lại","/wɪðˈhoʊld/"],["malfunction","trục trặc","/mælˈfʌŋk.ʃən/"],["expedite","xử lý nhanh","/ˈek.spə.daɪt/"]],
+"RC08":[["significantly","đáng kể, rất nhiều","/sɪɡˈnɪf.ɪ.kənt.li/"],["sturdy","chắc chắn, vững","/ˈstɝː.di/"],["brief","ngắn gọn","/briːf/"],["functional","hoạt động được","/ˈfʌŋk.ʃə.nəl/"],["generate","tạo ra","/ˈdʒen.ə.reɪt/"],["extensively","rộng rãi, trên diện rộng","/ɪkˈsten.sɪv.li/"],["proceed","tiến hành","/prəˈsiːd/"],["territory","lãnh thổ","/ˈter.ə.tɔːr.i/"],["protocol","quy định, nghi thức","/ˈproʊ.tə.kɑːl/"],["simplify","đơn giản hóa","/ˈsɪm.plə.faɪ/"],["directions","chỉ dẫn","/dəˈrek.ʃənz/"],["laboratory","phòng thí nghiệm","/ˈlæb.rə.tɔːr.i/"],["undergraduate","sinh viên đại học","/ˌʌn.dɚˈɡrædʒ.u.ət/"],["admission","việc nhập học","/ədˈmɪʃ.ən/"],["semester","học kỳ","/səˈmes.tɚ/"],["transcript","bảng điểm","/ˈtræn.skrɪpt/"],["delighted","rất vui","/dɪˈlaɪ.tɪd/"],["tendency","xu hướng","/ˈten.dən.si/"],["disclose","tiết lộ","/dɪsˈkloʊz/"],["hesitate","do dự","/ˈhez.ə.teɪt/"],["candid","thẳng thắn","/ˈkæn.dɪd/"],["unsuitable","không phù hợp","/ʌnˈsuː.t̬ə.bəl/"],["compact","nhỏ gọn","/kəmˈpækt/"],["beautify","làm đẹp","/ˈbjuː.t̬ə.faɪ/"],["integrity","sự toàn vẹn","/ɪnˈteɡ.rə.t̬i/"],["extra","thêm, phụ","/ˈek.strə/"],["residential","thuộc khu dân cư","/ˌrez.ɪˈden.ʃəl/"],["paved","được lát/được trải nhựa","/peɪvd/"],["border","giáp ranh","/ˈbɔːr.dɚ/"],["subsidiary","công ty con","/səbˈsɪd.i.er.i/"],["budget","ngân sách","/ˈbʌdʒ.ɪt/"],["distribution","phân phối","/ˌdɪs.trəˈbjuː.ʃən/"],["researcher","nhà nghiên cứu","/rɪˈsɝː.tʃɚ/"],["capability","năng lực","/ˌkeɪ.pəˈbɪl.ə.t̬i/"],["vacancy","chỗ trống","/ˈveɪ.kən.si/"],["cabin","khoang (máy bay)","/ˈkæb.ɪn/"],["compartment","khoang, ngăn","/kəmˈpɑːrt.mənt/"],["dimension","kích thước","/dəˈmen.ʃən/"],["permission","sự cho phép","/pɚˈmɪʃ.ən/"],["foster","thúc đẩy","/ˈfɑː.stɚ/"],["roughly","xấp xỉ","/ˈrʌf.li/"],["unexpected","bất ngờ","/ˌʌn.ɪkˈspek.tɪd/"],["fulfillment","sự hoàn thành","/fʊlˈfɪl.mənt/"],["lodging","chỗ ở","/ˈlɑː.dʒɪŋ/"],["intent","ý định","/ɪnˈtent/"],["directly","trực tiếp","/dəˈrekt.li/"],["instructions","hướng dẫn","/ɪnˈstrʌk.ʃənz/"],["go over","xem xét lại","/ɡoʊ ˈoʊ.vɚ/"],["convinced","tin chắc","/kənˈvɪnst/"],["personality","tính cách","/ˌpɝː.səˈnæl.ə.t̬i/"],["structure","cấu trúc","/ˈstrʌk.tʃɚ/"],["memorable","đáng nhớ","/ˈmem.ə.rə.bəl/"],["politician","chính trị gia","/ˌpɑː.ləˈtɪʃ.ən/"],["numerous","nhiều","/ˈnuː.mə.rəs/"],["straightforward","thẳng thắn, đơn giản","/ˌstreɪtˈfɔːr.wɚd/"],["fascinating","hấp dẫn","/ˈfæs.ə.neɪ.tɪŋ/"],["portrait","chân dung","/ˈpɔːr.trɪt/"],["enigmatic","bí ẩn","/ˌen.ɪɡˈmæt.ɪk/"],["anecdote","giai thoại","/ˈæn.ɪk.doʊt/"],["shortcoming","khuyết điểm","/ˈʃɔːrtˌkʌm.ɪŋ/"],["credible","đáng tin cậy","/ˈkred.ə.bəl/"],["fictional","hư cấu","/ˈfɪk.ʃə.nəl/"],["quaint","cổ kính","/kweɪnt/"],["criticism","sự chỉ trích","/ˈkrɪt.ə.sɪ.zəm/"],["surrounding","xung quanh","/səˈraʊn.dɪŋ/"],["minutes","biên bản họp","/ˈmɪn.ɪts/"],["earmark","dành riêng","/ˈɪr.mɑːrk/"],["adjustment","sự điều chỉnh","/əˈdʒʌst.mənt/"],["recruitment","tuyển dụng","/rɪˈkruːt.mənt/"],["boulevard","đại lộ","/ˈbuː.lə.vɑːrd/"],["adjournment","sự bế mạc","/əˈdʒɝːn.mənt/"],["utilities","chi phí tiện ích","/juːˈtɪl.ə.t̬iz/"],["easygoing","dễ tính","/ˈiː.ziˌɡoʊ.ɪŋ/"],["reasonably","khá, tương đối","/ˈriː.zən.ə.bli/"],["satisfy","làm hài lòng","/ˈsæt.ɪs.faɪ/"],["attune","điều chỉnh cho phù hợp","/əˈtuːn/"],["resist","chống lại","/rɪˈzɪst/"],["adhere","tuân thủ","/ədˈhɪr/"],["striped","có sọc","/straɪpt/"],["outstanding","nổi bật","/aʊtˈstæn.dɪŋ/"]],
+"RC09":[["vacant","trống, bỏ trống","/ˈveɪ.kənt/"],["promotion","sự thăng chức","/prəˈmoʊ.ʃən/"],["consumption","sự tiêu thụ","/kənˈsʌmp.ʃən/"],["superintendent","người quản lý","/ˌsuː.pɚ.ɪnˈten.dənt/"],["renovation","sự cải tạo","/ˌren.əˈveɪ.ʃən/"],["manufacturer","nhà sản xuất","/ˌmæn.jəˈfæk.tʃɚ.ɚ/"],["consideration","sự cân nhắc","/kənˌsɪd.əˈreɪ.ʃən/"],["critic","nhà phê bình","/ˈkrɪt.ɪk/"],["impressive","ấn tượng","/ɪmˈpres.ɪv/"],["choreography","biên đạo múa","/ˌkɔːr.iˈɑː.ɡrə.fi/"],["ongoing","đang diễn ra","/ˈɑːnˌɡoʊ.ɪŋ/"],["household","thuộc gia đình","/ˈhaʊs.hoʊld/"],["automotive","thuộc ô tô","/ˈɔː.t̬oʊ.moʊ.t̬ɪv/"],["eligible","đủ điều kiện","/ˈel.ɪ.dʒə.bəl/"],["vendor","người bán hàng","/ˈven.dɚ/"],["variation","sự thay đổi","/ˌver.iˈeɪ.ʃən/"],["imperfection","sự khiếm khuyết","/ˌɪm.pɚˈfek.ʃən/"],["narrow","hẹp","/ˈner.oʊ/"],["detach","tách rời","/dɪˈtætʃ/"],["abrasive","có tính mài mòn","/əˈbreɪ.sɪv/"],["residue","cặn, phần dư","/ˈrez.ɪ.duː/"],["submerge","nhấn chìm","/səbˈmɝːdʒ/"],["utensil","dụng cụ","/juːˈten.səl/"],["separately","riêng biệt","/ˈsep.ɚ.ət.li/"],["entrust","giao phó","/ɪnˈtrʌst/"],["convey","truyền đạt","/kənˈveɪ/"],["timeless","vượt thời gian","/ˈtaɪm.ləs/"],["precision","độ chính xác","/prɪˈsɪʒ.ən/"],["costly","tốn kém","/ˈkɑːst.li/"],["initially","ban đầu","/ɪˈnɪʃ.ə.li/"],["acquisition","sự mua lại","/ˌæk.wəˈzɪʃ.ən/"],["insider","người trong cuộc","/ˈɪnˌsaɪ.dɚ/"],["speculate","suy đoán","/ˈspek.jə.leɪt/"],["iconic","tính biểu tượng","/aɪˈkɑː.nɪk/"],["reliably","đáng tin cậy","/rɪˈlaɪ.ə.bli/"],["fate","số phận","/feɪt/"],["retirement","sự nghỉ hưu","/rɪˈtaɪr.mənt/"],["deactivation","sự vô hiệu hóa","/ˌdiːˌæk.tɪˈveɪ.ʃən/"],["renew","gia hạn","/rɪˈnuː/"],["displeasure","sự không hài lòng","/dɪsˈpleʒ.ɚ/"],["promise","có triển vọng","/ˈprɑː.mɪs/"],["sufficient","đủ","/səˈfɪʃ.ənt/"],["regard","coi là","/rɪˈɡɑːrd/"],["assistance","sự hỗ trợ","/əˈsɪs.təns/"],["unveil","công bố","/ʌnˈveɪl/"],["advancement","sự tiến bộ","/ədˈvæns.mənt/"],["glimpse","cái nhìn thoáng qua","/ɡlɪmps/"],["decay","suy tàn","/dɪˈkeɪ/"],["architectural","thuộc kiến trúc","/ˌɑːr.kəˈtek.tʃɚ.əl/"],["transition","sự chuyển đổi","/trænˈzɪʃ.ən/"],["constructive","tích cực, mang tính xây dựng","/kənˈstrʌk.tɪv/"],["showcase","trưng bày","/ˈʃoʊ.keɪs/"],["notable","đáng chú ý","/ˈnoʊ.t̬ə.bəl/"],["concrete","cụ thể","/ˈkɑːn.kriːt/"],["overcome","vượt qua","/ˌoʊ.vɚˈkʌm/"],["preventive","phòng ngừa","/prɪˈven.tɪv/"],["gauge","ước lượng","/ɡeɪdʒ/"],["respective","tương ứng","/rɪˈspek.tɪv/"],["compensate","bồi thường","/ˈkɑːm.pən.seɪt/"],["persistent","dai dẳng","/pɚˈsɪs.tənt/"],["narrative","tường thuật","/ˈner.ə.t̬ɪv/"],["adjoining","kề bên","/əˈdʒɔɪ.nɪŋ/"],["heritage","di sản","/ˈher.ɪ.t̬ɪdʒ/"],["vintage","cổ điển","/ˈvɪn.tɪdʒ/"],["purified","được tinh lọc","/ˈpjʊr.ə.faɪd/"],["whimsical","kỳ quặc, sáng tạo","/ˈwɪm.zɪ.kəl/"],["infuse","thấm vào","/ɪnˈfjuːz/"],["biweekly","hai tuần một lần","/ˌbaɪˈwiːk.li/"],["affordably","với giá phải chăng","/əˈfɔːr.də.bli/"],["crease","nếp gấp","/kriːs/"],["encyclopaedia","bách khoa toàn thư","/ɪnˌsaɪ.kləˈpiː.di.ə/"],["enquiry","sự hỏi han","/ɪnˈkwaɪr.i/"],["inherit","thừa kế","/ɪnˈher.ɪt/"],["onboarding","quy trình hội nhập","/ˈɑːnˌbɔːr.dɪŋ/"],["interact","tương tác","/ˌɪn.t̬ɚˈækt/"],["enrollment","sự ghi danh","/ɪnˈroʊl.mənt/"],["breathtaking","ngoạn mục","/ˈbreθˌteɪ.kɪŋ/"],["certification","chứng nhận","/ˌsɝː.t̬ə.fɪˈkeɪ.ʃən/"],["precondition","điều kiện tiên quyết","/ˌpriː.kənˈdɪʃ.ən/"],["authority","cơ quan chức năng","/əˈθɔːr.ə.t̬i/"]],
+"RC10":[["commend","khen ngợi","/kəˈmend/"],["garment","trang phục","/ˈɡɑːr.mənt/"],["patron","khách hàng, người bảo trợ","/ˈpeɪ.trən/"],["majority","đa số","/məˈdʒɔːr.ə.t̬i/"],["quarter","quý","/ˈkwɔːr.t̬ɚ/"],["diplomat","nhà ngoại giao","/ˈdɪp.lə.mæt/"],["removal","sự loại bỏ","/rɪˈmuː.vəl/"],["organizer","người tổ chức","/ˈɔːr.ɡə.naɪ.zɚ/"],["sound","vững chắc, đáng tin","/saʊnd/"],["aspiring","đầy khát vọng","/əˈspaɪr.ɪŋ/"],["flourishing","phát triển mạnh","/ˈflɝː.ɪʃ.ɪŋ/"],["finalize","hoàn tất","/ˈfaɪ.nə.laɪz/"],["caution","cảnh báo","/ˈkɔː.ʃən/"],["inferior","kém hơn","/ɪnˈfɪr.i.ɚ/"],["adjustable","có thể điều chỉnh","/əˈdʒʌs.tə.bəl/"],["argument","lập luận","/ˈɑːr.ɡjuː.mənt/"],["shrink","thu nhỏ","/ʃrɪŋk/"],["collapsible","có thể gập lại","/kəˈlæp.sə.bəl/"],["durable","bền","/ˈdʊr.ə.bəl/"],["replacement","sự thay thế","/rɪˈpleɪs.mənt/"],["wholesaler","nhà bán sỉ","/ˈhoʊlˌseɪ.lɚ/"],["whisper","thì thầm","/ˈwɪs.pɚ/"],["illusion","ảo tưởng","/ɪˈluː.ʒən/"],["argue","tranh luận","/ˈɑːr.ɡjuː/"],["plotline","cốt truyện","/ˈplɑːt.laɪn/"],["abundance","sự dồi dào","/əˈbʌn.dəns/"],["challenging","thử thách","/ˈtʃæl.ɪn.dʒɪŋ/"],["recipe","công thức nấu ăn","/ˈres.ə.pi/"],["separate","riêng biệt","/ˈsep.ər.ət/"],["promotional","quảng bá","/prəˈmoʊ.ʃə.nəl/"],["apparel","trang phục","/əˈper.əl/"],["involvement","sự tham gia","/ɪnˈvɑːlv.mənt/"],["invention","phát minh","/ɪnˈven.ʃən/"],["timely","kịp thời","/ˈtaɪm.li/"],["customize","tùy chỉnh","/ˈkʌs.tə.maɪz/"],["punctuality","đúng giờ","/ˌpʌŋk.tʃuˈæl.ə.t̬i/"],["performance","hiệu suất","/pɚˈfɔːr.məns/"],["tricky","khó xử","/ˈtrɪk.i/"],["stop by","ghé qua","/stɑːp baɪ/"],["compile","tổng hợp","/kəmˈpaɪl/"],["notification","thông báo","/ˌnoʊ.t̬ə.fɪˈkeɪ.ʃən/"],["manuscript","bản thảo","/ˈmæn.jə.skrɪpt/"],["margin","lề","/ˈmɑːr.dʒɪn/"],["ignore","phớt lờ","/ɪɡˈnɔːr/"],["modification","sự sửa đổi","/ˌmɑː.də.fɪˈkeɪ.ʃən/"],["establish","thiết lập","/ɪˈstæb.lɪʃ/"],["diverse","đa dạng","/daɪˈvɝːs/"],["negotiate","đàm phán","/nɪˈɡoʊ.ʃi.eɪt/"],["exceptionally","đặc biệt","/ɪkˈsep.ʃə.nəl.i/"],["exposure","sự tiếp xúc","/ɪkˈspoʊ.ʒɚ/"],["triumph","chiến thắng","/ˈtraɪ.ʌmf/"],["criteria","tiêu chí","/kraɪˈtɪr.i.ə/"],["exceptional","xuất sắc","/ɪkˈsep.ʃə.nəl/"],["extremely","cực kỳ","/ɪkˈstriːm.li/"],["forefront","tiền tuyến, trung tâm","/ˈfɔːr.frʌnt/"],["endeavour","nỗ lực","/ɪnˈdev.ɚ/"],["spotless","sạch tinh","/ˈspɑːt.ləs/"],["subsequently","sau đó","/ˈsʌb.sɪ.kwənt.li/"],["disruption","sự gián đoạn","/dɪsˈrʌp.ʃən/"],["embrace","chấp nhận","/ɪmˈbreɪs/"],["life-size","kích thước thật","/ˈlaɪf.saɪz/"],["synthetic","tổng hợp","/sɪnˈθet̬.ɪk/"],["perimeter","chu vi","/pəˈrɪm.ɪ.t̬ɚ/"],["dismantle","tháo dỡ","/dɪsˈmæn.təl/"],["promising","đầy triển vọng","/ˈprɑː.mɪ.sɪŋ/"],["symbolise","tượng trưng","/ˈsɪm.bə.laɪz/"],["cement","củng cố","/sɪˈment/"],["flavourful","đậm đà","/ˈfleɪ.vɚ.fəl/"],["shred","xé nhỏ","/ʃred/"],["institute","viện","/ˈɪn.stɪ.tuːt/"],["disease","bệnh","/dɪˈziːz/"],["quality","chất lượng","/ˈkwɑː.lə.t̬i/"],["appreciative","biết ơn","/əˈpriː.ʃi.eɪ.t̬ɪv/"],["consignment","hàng ký gửi","/kənˈsaɪn.mənt/"],["assess","đánh giá","/əˈses/"],["deduct","khấu trừ","/dɪˈdʌkt/"],["stipulate","quy định","/ˈstɪp.jə.leɪt/"],["identification","giấy tờ tùy thân","/aɪˌden.t̬ə.fɪˈkeɪ.ʃən/"],["liability","trách nhiệm pháp lý","/ˌlaɪ.əˈbɪl.ə.t̬i/"],["caterer","đơn vị cung cấp tiệc","/ˈkeɪ.t̬ɚ.ɚ/"]]
+};
+
+const SET_KEYS = Object.keys(SETS);
+const STORE_KEY = 'toeic2026_removed';
+
+let curSetKey='LC01', mode='flash', dir='en2vi', shuffle=false;
+let cards=[], idx=0, flipped=false, statusMap={}, answered=false;
+let removedMap=loadRemoved();
+
+buildSidebar(); loadSet('LC01');
+document.addEventListener('keydown', handleKey);
+
+/* ── PERSIST ── */
+function loadRemoved(){try{const r=localStorage.getItem(STORE_KEY);if(!r)return{};const o=JSON.parse(r),out={};for(const k in o)out[k]=new Set(o[k]);return out;}catch(e){return{};}}
+function saveRemoved(){const o={};for(const k in removedMap)o[k]=[...removedMap[k]];localStorage.setItem(STORE_KEY,JSON.stringify(o));}
+function getRemovedSet(key){if(!removedMap[key])removedMap[key]=new Set();return removedMap[key];}
+
+/* ── SPEECH ── */
+function speak(word, e){
+  if(e){e.preventDefault();e.stopPropagation();}
+  if(!window.speechSynthesis)return;
+  const u=new SpeechSynthesisUtterance(word);
+  u.lang='en-US'; u.rate=0.88;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+/* ── STATUS ── */
+function countStatus(st){return Object.values(statusMap).filter(v=>v===st).length;}
+function getByStatus(st){return Object.entries(statusMap).filter(([,v])=>v===st).map(([i])=>parseInt(i));}
+
+/* ── SIDEBAR ── */
+function buildSidebar(){
+  const sb=document.getElementById('sidebar');
+  ['LC','RC'].forEach(type=>{
+    const sec=document.createElement('div');sec.className='sidebar-section';
+    sec.textContent=type==='LC'?'Listening (LC)':'Reading (RC)';sb.appendChild(sec);
+    for(let i=1;i<=10;i++){
+      const key=type+String(i).padStart(2,'0');
+      const item=document.createElement('div');item.className='sidebar-item';item.id='sb-'+key;
+      item.onclick=()=>loadSet(key);sb.appendChild(item);
+    }
+  });
+  refreshSidebar();
+}
+function refreshSidebar(){
+  SET_KEYS.forEach(key=>{
+    const el=document.getElementById('sb-'+key);if(!el)return;
+    const total=SETS[key].length, rem=getRemovedSet(key).size, active=total-rem, num=key.slice(2);
+    el.innerHTML=`<span>TEST ${num}</span><span class="sidebar-badge${rem>0?' removed':''}">${active}${rem>0?`<span style="opacity:.5;font-size:9px"> -${rem}</span>`:''}</span>`;
+  });
+}
+
+function loadSet(key){
+  curSetKey=key;idx=0;flipped=false;answered=false;statusMap={};
+  document.querySelectorAll('.sidebar-item').forEach(el=>el.classList.remove('active'));
+  const el=document.getElementById('sb-'+key);
+  if(el){el.classList.add('active');el.scrollIntoView({block:'nearest'});}
+  buildCards();render();
+}
+
+function buildCards(){
+  const raw=SETS[curSetKey], removed=getRemovedSet(curSetKey);
+  let pool=raw.map(([en,vi,ipa],i)=>({en,vi,ipa:ipa||'',i})).filter(c=>!removed.has(c.i));
+  let result=[];
+  if(dir==='en2vi') pool.forEach(c=>result.push({q:c.en,a:c.vi,ipa:c.ipa,en:c.en,i:c.i}));
+  else pool.forEach(c=>result.push({q:c.vi,a:c.en,ipa:c.ipa,en:c.en,i:c.i}));
+  if(shuffle) result=shuffleArr([...result]);
+  cards=result;
+}
+
+function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function toggleShuffle(){
+  shuffle=!shuffle;
+  const btn=document.getElementById('btnShuffle');
+  btn.classList.toggle('on',shuffle);btn.textContent=shuffle?'⇌ Đang trộn':'⇌ Trộn thẻ';
+  buildCards();idx=0;flipped=false;answered=false;render();
+}
+
+/* ── REMOVE ── */
+function removeCard(origIdx){
+  getRemovedSet(curSetKey).add(origIdx);saveRemoved();refreshSidebar();
+  const pos=cards.findIndex(c=>c.i===origIdx);
+  if(pos!==-1){cards.splice(pos,1);if(idx>=cards.length)idx=Math.max(0,cards.length-1);}
+  delete statusMap[origIdx];
+  showToast(`Đã xoá "${SETS[curSetKey][origIdx][0]}"`);
+  flipped=false;answered=false;render();
+}
+function restoreCard(setKey,origIdx){
+  const rem=getRemovedSet(setKey);rem.delete(origIdx);if(rem.size===0)delete removedMap[setKey];
+  saveRemoved();refreshSidebar();
+  showToast(`Đã khôi phục "${SETS[setKey][origIdx][0]}"`);
+  if(setKey===curSetKey){buildCards();render();}
+}
+function restoreAll(setKey){
+  delete removedMap[setKey];saveRemoved();refreshSidebar();
+  showToast('Đã khôi phục tất cả từ đã xoá');
+  if(setKey===curSetKey){buildCards();render();}
+}
+
+/* ── MODAL ── */
+function openWordList(st){
+  const idxList=getByStatus(st), raw=SETS[curSetKey];
+  const titles={know:'Từ đã biết',maybe:'Nhớ mang máng',dont:'Từ chưa biết'};
+  const badges={know:'badge-know',maybe:'badge-maybe',dont:'badge-dont'};
+  document.getElementById('modalTitle').textContent=titles[st];
+  const badge=document.getElementById('modalBadge');
+  badge.textContent=idxList.length+' từ';badge.className='modal-badge '+badges[st];
+  const body=document.getElementById('modalBody');
+  if(!idxList.length){body.innerHTML='<div class="modal-empty">Chưa có từ nào.</div>';}
+  else{
+    body.innerHTML=idxList.map((origIdx,n)=>{
+      const [en,vi,ipa]=raw[origIdx];
+      return `<div class="word-row">
+        <span class="word-num">${n+1}</span>
+        <span class="word-en">${esc(en)}</span>
+        ${ipa?`<span class="word-ipa">${esc(ipa)}</span>`:''}
+        <span class="word-vi">— ${esc(vi)}</span>
+      </div>`;
+    }).join('');
+  }
+  const kn=countStatus('know'),mb=countStatus('maybe'),dn=countStatus('dont');
+  document.getElementById('modalFooter').textContent=`${curSetKey} · Biết: ${kn} · Mang máng: ${mb} · Chưa biết: ${dn}`;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal(e){if(e.target===document.getElementById('modalOverlay'))closeModalDirect();}
+function closeModalDirect(){document.getElementById('modalOverlay').classList.remove('open');}
+
+/* ── TOAST ── */
+let toastTimer;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200);}
+
+/* ── IPA WIDGET ── */
+function ipaWidget(en, ipa, darkMode=false){
+  if(!ipa) return '';
+  return `<div class="flip-ipa">
+    <span class="flip-ipa-text">${esc(ipa)}</span>
+    <button class="speak-btn" onclick="speak('${esc(en)}',event)">▶ Phát âm</button>
+  </div>`;
+}
+function quizIpa(en, ipa){
+  if(!ipa) return '';
+  return `<div class="quiz-ipa">
+    <span>${esc(ipa)}</span>
+    <button class="speak-btn" onclick="speak('${esc(en)}',event)">▶ Phát âm</button>
+  </div>`;
+}
+
+/* ── RENDER ── */
+function render(){
+  const main=document.getElementById('mainArea');
+  if(!cards.length){renderEmpty(main);return;}
+  if(idx>=cards.length){renderSummary(main);return;}
+
+  const c=cards[idx], total=cards.length;
+  const done=countStatus('know')+countStatus('maybe')+countStatus('dont');
+  const pct=total>0?Math.round(done/total*100):0;
+  const dirLabel=dir==='en2vi'?'EN → VI':'VI → EN';
+  const removed=getRemovedSet(curSetKey);
+  const kn=countStatus('know'),mb=countStatus('maybe'),dn=countStatus('dont');
+
+  let html=`
+    <div class="stats-row">
+      <div class="stat-box g clickable" onclick="openWordList('know')" title="Xem danh sách từ đã biết">
+        <div class="stat-n">${kn}</div><div class="stat-l">Biết ✓</div></div>
+      <div class="stat-box y clickable" onclick="openWordList('maybe')" title="Xem danh sách từ mang máng">
+        <div class="stat-n">${mb}</div><div class="stat-l">Mang máng ~</div></div>
+      <div class="stat-box r clickable" onclick="openWordList('dont')" title="Xem danh sách từ chưa biết">
+        <div class="stat-n">${dn}</div><div class="stat-l">Chưa biết ✗</div></div>
+      <div class="stat-box">
+        <div class="stat-n">${total-done}</div><div class="stat-l">Còn lại</div></div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-labels"><span>${curSetKey} · ${total} từ</span><span>${pct}%</span></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+    </div>
+    <div class="mode-tabs">
+      <button class="mode-tab${mode==='flash'?' active':''}" onclick="setMode('flash')">Flashcard</button>
+      <button class="mode-tab${mode==='fill'?' active':''}" onclick="setMode('fill')">Điền từ</button>
+      <button class="mode-tab${mode==='mc'?' active':''}" onclick="setMode('mc')">Trắc nghiệm</button>
+    </div>
+    <div class="dir-row">
+      <button class="dir-btn${dir==='en2vi'?' active':''}" onclick="setDir('en2vi')">EN → VI</button>
+      <button class="dir-btn${dir==='vi2en'?' active':''}" onclick="setDir('vi2en')">VI → EN</button>
+    </div>`;
+
+  if(removed.size>0){
+    const items=[...removed].map(i=>{
+      const[en,vi]=SETS[curSetKey][i];
+      return `<div class="removed-item">
+        <div><span style="font-weight:500">${esc(en)}</span> <span style="color:var(--muted);font-size:12px">— ${esc(vi)}</span></div>
+        <button class="restore-btn" onclick="restoreCard('${curSetKey}',${i})">↩ Khôi phục</button>
+      </div>`;
+    }).join('');
+    html+=`<div class="removed-panel">
+      <button class="removed-toggle" onclick="toggleRemovedPanel()">
+        <span>📋 ${removed.size} từ đã xoá</span><span id="removedArrow">▾</span>
+      </button>
+      <div class="removed-list" id="removedList">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:8px">
+          <button class="restore-btn" onclick="restoreAll('${curSetKey}')">↩ Khôi phục tất cả</button>
+        </div>${items}
+      </div>
+    </div>`;
+  }
+
+  /* ── FLASHCARD MODE ── */
+  if(mode==='flash'){
+    html+=`
+      <div class="flip-scene" onclick="doFlip()">
+        <div class="flip-card${flipped?' flipped':''}">
+          <div class="flip-face front">
+            <button class="flip-del-btn" onclick="event.stopPropagation();removeCard(${c.i})">✕ Xoá</button>
+            <div class="flip-dir-badge">${dirLabel}</div>
+            <div class="flip-label">Từ vựng</div>
+            <div class="flip-word">${esc(c.q)}</div>
+            ${dir==='en2vi'&&c.ipa?ipaWidget(c.en,c.ipa):''}
+            <div class="flip-hint">Click để xem nghĩa</div>
+          </div>
+          <div class="flip-face back">
+            <button class="flip-del-btn" onclick="event.stopPropagation();removeCard(${c.i})">✕ Xoá</button>
+            <div class="flip-dir-badge">${dirLabel}</div>
+            <div class="flip-label">Nghĩa</div>
+            <div class="flip-word">${esc(c.q)}</div>
+            ${c.ipa?ipaWidget(c.en,c.ipa,true):''}
+            <div class="flip-meaning">${esc(c.a)}</div>
+            <div class="flip-src">${curSetKey} · #${c.i+1}</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="ca-btn know" onclick="markStatus('know')">✓ Biết rồi</button>
+        <button class="ca-btn maybe" onclick="markStatus('maybe')">~ Mang máng</button>
+        <button class="ca-btn dont" onclick="markStatus('dont')">✗ Chưa biết</button>
+      </div>
+      <div class="kbd-hint"><kbd>Space</kbd> lật · <kbd>1</kbd> biết · <kbd>2</kbd> mang máng · <kbd>3</kbd> chưa biết · <kbd>Del</kbd> xoá</div>`;
+
+  /* ── FILL MODE ── */
+  } else if(mode==='fill'){
+    html+=`
+      <div class="quiz-wrap">
+        <div class="quiz-card">
+          <button class="card-del-btn" onclick="removeCard(${c.i})">✕ Xoá</button>
+          <div class="quiz-sub">${dirLabel} · ${idx+1} / ${total}</div>
+          <div class="quiz-q">${esc(c.q)}</div>
+          ${dir==='en2vi'&&c.ipa?quizIpa(c.en,c.ipa):''}
+          <input class="quiz-input" id="fillInput" type="text" placeholder="Nhập nghĩa tiếng Việt..." autocomplete="off" spellcheck="false"
+            oninput="resetFill()" onkeydown="if(event.key==='Enter')checkFill()">
+          <div class="quiz-result" id="fillResult"></div>
+          <button class="btn-check" id="btnCheck" onclick="checkFill()">Kiểm tra</button>
+          <div class="quiz-src">${curSetKey} · #${c.i+1}</div>
+        </div>
+      </div>
+      <div class="kbd-hint"><kbd>Enter</kbd> kiểm tra / tiếp · <kbd>←</kbd><kbd>→</kbd> chuyển thẻ bất kỳ lúc nào</div>`;
+
+  /* ── MC MODE ── */
+  } else {
+    const opts=getMcOpts(c,idx), letters=['A','B','C','D'], ci=opts.indexOf(c.a);
+    html+=`
+      <div class="quiz-wrap">
+        <div class="quiz-card">
+          <button class="card-del-btn" onclick="removeCard(${c.i})">✕ Xoá</button>
+          <div class="quiz-sub">${dirLabel} · ${idx+1} / ${total}</div>
+          <div class="quiz-q">${esc(c.q)}</div>
+          ${dir==='en2vi'&&c.ipa?quizIpa(c.en,c.ipa):''}
+          <div class="mc-opts" id="mcOpts">
+            ${opts.map((o,i)=>`<button class="mc-opt" id="opt${i}" onclick="checkMc(${i},${ci})">
+              <span class="opt-letter">${letters[i]}</span>${esc(o)}
+            </button>`).join('')}
+          </div>
+          <div class="quiz-src">${curSetKey} · #${c.i+1}</div>
+        </div>
+      </div>
+      <div class="kbd-hint"><kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> chọn · <kbd>←</kbd><kbd>→</kbd> chuyển thẻ bất kỳ lúc nào · <kbd>Del</kbd> xoá</div>`;
+  }
+
+  /* NAV row — shown in all modes */
+  html+=`
+    <div class="nav-row">
+      <button class="nav-btn" onclick="prevCard()" ${idx===0?'disabled':''}>← Trước</button>
+      <span class="nav-ctr">${idx+1} / ${total}</span>
+      <button class="nav-btn" onclick="nextCard()">Tiếp →</button>
+    </div>`;
+
+  main.innerHTML=html;
+  if(mode==='fill') setTimeout(()=>{const el=document.getElementById('fillInput');if(el)el.focus();},50);
+}
+
+/* ── EMPTY / SUMMARY ── */
+function renderEmpty(main){
+  const rem=getRemovedSet(curSetKey);
+  main.innerHTML=`<div class="summary"><h2>Không còn từ nào!</h2>
+    <p>Đã xoá ${rem.size} từ trong bộ này.</p>
+    <button class="btn-restart" onclick="restoreAll('${curSetKey}')">↩ Khôi phục tất cả</button></div>`;
+}
+function renderSummary(main){
+  const total=cards.length, kn=countStatus('know'), mb=countStatus('maybe'), dn=countStatus('dont');
+  const pct=total>0?Math.round(kn/total*100):0;
+  const rem=getRemovedSet(curSetKey);
+  main.innerHTML=`
+    <div class="mode-tabs" style="max-width:var(--card-w);width:100%;margin-bottom:24px">
+      <button class="mode-tab${mode==='flash'?' active':''}" onclick="setMode('flash')">Flashcard</button>
+      <button class="mode-tab${mode==='fill'?' active':''}" onclick="setMode('fill')">Điền từ</button>
+      <button class="mode-tab${mode==='mc'?' active':''}" onclick="setMode('mc')">Trắc nghiệm</button>
+    </div>
+    <div class="summary">
+      <h2>Hoàn thành!</h2>
+      <p>${curSetKey} — ${total} từ đã ôn xong. Click vào số để xem danh sách.</p>
+      <div class="summary-grid">
+        <div class="summary-stat" onclick="openWordList('know')"><div class="n" style="color:var(--green)">${kn}</div><div class="l">Biết rồi ✓</div></div>
+        <div class="summary-stat" onclick="openWordList('maybe')"><div class="n" style="color:var(--amber)">${mb}</div><div class="l">Mang máng ~</div></div>
+        <div class="summary-stat" onclick="openWordList('dont')"><div class="n" style="color:var(--red)">${dn}</div><div class="l">Chưa biết ✗</div></div>
+        ${rem.size>0?`<div class="summary-stat"><div class="n" style="color:var(--c1)">${rem.size}</div><div class="l">Đã xoá</div></div>`:''}
+      </div>
+      <button class="btn-restart" onclick="restartSet()">↺ Học lại từ đầu</button>
+    </div>`;
+}
+
+function toggleRemovedPanel(){
+  const list=document.getElementById('removedList'), arrow=document.getElementById('removedArrow');
+  if(!list)return;list.classList.toggle('open');
+  if(arrow)arrow.textContent=list.classList.contains('open')?'▴':'▾';
+}
+
+/* ── ACTIONS ── */
+function doFlip(){flipped=!flipped;render();}
+function markStatus(st){const c=cards[idx];if(!c)return;statusMap[c.i]=st;flipped=false;idx++;answered=false;render();}
+function prevCard(){if(idx>0){idx--;flipped=false;answered=false;render();}}
+function nextCard(){if(idx<cards.length){idx++;flipped=false;answered=false;render();}}
+function restartSet(){idx=0;flipped=false;answered=false;statusMap={};buildCards();render();}
+function setMode(m){mode=m;idx=0;flipped=false;answered=false;statusMap={};buildCards();render();}
+function setDir(d){dir=d;idx=0;flipped=false;answered=false;statusMap={};buildCards();render();}
+
+/* ── FILL ── */
+function resetFill(){
+  const inp=document.getElementById('fillInput');if(inp)inp.classList.remove('correct-i','wrong-i');
+  const res=document.getElementById('fillResult');if(res){res.classList.remove('show','correct','wrong');res.textContent='';}
+  const btn=document.getElementById('btnCheck');if(btn)btn.textContent='Kiểm tra';
+  answered=false;
+}
+function norm(s){return s.trim().toLowerCase().replace(/[~\[\]\(\)]/g,'').replace(/,.*$/,'').replace(/;.*$/,'').replace(/\s+/g,' ').trim();}
+function checkFill(){
+  const c=cards[idx], inp=document.getElementById('fillInput'), res=document.getElementById('fillResult'), btn=document.getElementById('btnCheck');
+  if(!inp||!res)return;
+  if(answered){answered=false;statusMap[c.i]='know';flipped=false;idx++;render();return;}
+  const val=inp.value;if(!val.trim())return;
+  const correct=norm(c.a), given=norm(val);
+  const isOk=given===correct||correct.includes(given)||given.includes(correct.split(',')[0].trim());
+  if(isOk){inp.classList.add('correct-i');res.className='quiz-result show correct';res.innerHTML=`✓ Đúng! <strong>${esc(c.a)}</strong>`;statusMap[c.i]='know';}
+  else{inp.classList.add('wrong-i');res.className='quiz-result show wrong';res.innerHTML=`✗ Sai. Đáp án: <strong>${esc(c.a)}</strong>`;statusMap[c.i]='dont';}
+  answered=true;btn.textContent='Tiếp theo →';
+}
+
+/* ── MC ── */
+function getMcOpts(card,cardIdx){
+  const correct=card.a, pool=cards.filter((_,i)=>i!==cardIdx).map(c=>c.a);
+  return shuffleArr([correct,...shuffleArr([...new Set(pool.filter(x=>x!==correct))]).slice(0,3)]);
+}
+function checkMc(chosen,correct){
+  if(answered)return;answered=true;
+  const c=cards[idx];
+  document.querySelectorAll('.mc-opt').forEach((el,i)=>{
+    el.disabled=true;el.classList.add('disabled');
+    if(i===correct)el.classList.add('correct');
+    else if(i===chosen&&chosen!==correct)el.classList.add('wrong');
+  });
+  statusMap[c.i]=(chosen===correct)?'know':'dont';
+}
+
+/* ── KEYBOARD ── */
+function handleKey(e){
+  if(document.getElementById('modalOverlay').classList.contains('open')){if(e.key==='Escape')closeModalDirect();return;}
+  if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;
+  if(e.key===' '||e.key==='Spacebar'){e.preventDefault();if(mode==='flash')doFlip();}
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault();
+    if(e.key==='ArrowRight') nextCard(); else prevCard();
+    return;
+  }
+  if(mode==='flash'){
+    if(e.key==='1')markStatus('know');
+    if(e.key==='2')markStatus('maybe');
+    if(e.key==='3')markStatus('dont');
+  }
+  if(mode==='mc'&&!answered){
+    const map={'a':0,'b':1,'c':2,'d':3,'1':0,'2':1,'3':2,'4':3};
+    const i=map[e.key.toLowerCase()];
+    if(i!==undefined){const o=document.getElementById('opt'+i);if(o)o.click();}
+  }
+  if(e.key==='Delete'){if(cards[idx])removeCard(cards[idx].i);}
+}
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+</script>
+</body>
+</html>
